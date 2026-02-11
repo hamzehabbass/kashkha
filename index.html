@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KASHKHA - Hijabs, Abayas & Accessories</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Translate API -->
+    <script type="text/javascript">
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement({
+                pageLanguage: 'en',
+                includedLanguages: 'en,fr,it,de,ru',
+                layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
+                autoDisplay: false
+            }, 'google_translate_element');
+        }
+    </script>
+    <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+    
+    <!-- Preloader Script -->
+    <script src="js/preloader.js"></script>
+</head>
+
+<body>
+    <!-- Preloader -->
+    <div id="preloader">
+        <div class="preloader-content">
+            <img src="images/logo.jpeg" alt="KASHKHA" class="preloader-logo">
+            <div class="preloader-spinner"></div>
+            <p class="preloader-text">KASHKHA</p>
+        </div>
+    </div>
+    
+    <!-- Hidden Google Translate element for programmatic control -->
+    <div id="google_translate_element" style="display: none;"></div>
+    
+    <!-- Navigation - Summer Breeze Style -->
+    <nav class="navbar">
+        <div class="nav-top">
+            <div class="nav-left nav-menu">
+                <div class="nav-menu-header">
+                    <span class="nav-menu-title">Menu</span>
+                    <button class="nav-close" type="button" aria-label="Close menu">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="nav-item-dropdown">
+                    <a href="javascript:void(0)" class="nav-link-dropdown">Shop <i class="fas fa-chevron-down"></i></a>
+                    <div class="mega-menu">
+                        <div class="mega-menu-content">
+                            <div class="mega-menu-column">
+                                <h3>Abayas</h3>
+                                <ul>
+                                    <li><a href="products.html?category=abayas">Classic Abayas</a></li>
+                                    <li><a href="products.html?category=abayas">Open Abayas</a></li>
+                                    <li><a href="products.html?category=abayas">Kimono Abayas</a></li>
+                                    <li><a href="products.html?category=abayas">Prayer Sets</a></li>
+                                    <li><a href="products.html?category=abayas">Occasion Abayas</a></li>
+                                    <li><a href="products.html?category=abayas">Shop All Abayas</a></li>
+                                </ul>
+                            </div>
+                            <div class="mega-menu-column">
+                                <h3>Hijabs</h3>
+                                <ul>
+                                    <li><a href="products.html?category=modal-hijabs">Modal Hijabs</a></li>
+                                    <li><a href="products.html?category=chiffon-hijabs">Chiffon Hijabs</a></li>
+                                    <li><a href="products.html?category=mini-chiffon">Mini Chiffon Hijabs</a></li>
+                                    <li><a href="products.html?category=double-chiffon">Double Chiffon Hijabs</a></li>
+                                    <li><a href="products.html?category=pleated-chiffon">Pleated Chiffon Hijabs</a></li>
+                                    <li><a href="products.html?category=matching-sets">Matching Sets</a></li>
+                                    <li><a href="products.html?category=easy-breezy">Easy Breezy Hijabs</a></li>
+                                    <li><a href="products.html?category=pashmina">Pashmina Hijabs</a></li>
+                                    <li><a href="products.html?category=satin-crepe">Satin Crepe Hijabs</a></li>
+                                </ul>
+                            </div>
+                            <div class="mega-menu-column">
+                                <h3>Accessories</h3>
+                                <ul>
+                                    <li><a href="products.html?category=accessories">Hijab Magnets</a></li>
+                                    <li><a href="products.html?category=accessories">Pins & Brooches</a></li>
+                                    <li><a href="products.html?category=accessories">Undercaps</a></li>
+                                    <li><a href="products.html?category=accessories">Gift Sets</a></li>
+                                    <li><a href="products.html?category=accessories">Travel Kits</a></li>
+                                </ul>
+                            </div>
+                            <div class="mega-menu-column">
+                                <h3>Collection</h3>
+                                <ul>
+                                    <li><a href="products.html?collection=basics">Basics</a></li>
+                                    <li><a href="products.html?collection=linen">Linen Collection</a></li>
+                                    <li><a href="products.html?collection=ramadan">Ramadan Collection</a></li>
+                                    <li><a href="products.html?collection=eid">Eid Collection</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <a href="products.html?filter=new">New In</a>
+                <a href="products.html?filter=sale">Sale</a>
+                <a href="contact.html">Contact</a>
+            </div>
+
+            <div class="logo-center">
+                <a href="index.html" class="logo-link">
+                    <img src="images/logo.jpeg" alt="KASHKHA" class="logo-image">
+                    <span class="logo-text">KASHKHA</span>
+                </a>
+            </div>
+
+            <div class="nav-right">
+                <div class="language-dropdown">
+                    <button class="nav-link" id="langToggle">
+                        <i class="fas fa-globe"></i> <span id="currentLang">EN</span> <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="language-menu" id="languageMenu">
+                        <a href="#" data-lang="en"><span class="flag">🇬🇧</span> English</a>
+                        <a href="#" data-lang="fr"><span class="flag">🇫🇷</span> Français</a>
+                        <a href="#" data-lang="it"><span class="flag">🇮🇹</span> Italiano</a>
+                        <a href="#" data-lang="de"><span class="flag">🇩🇪</span> Deutsch</a>
+                        <a href="#" data-lang="ru"><span class="flag">🇷🇺</span> Русский</a>
+                    </div>
+                </div>
+                <a href="javascript:void(0)" class="nav-icon" onclick="openSearchModal()">
+                    <i class="fas fa-search"></i>
+                </a>
+                <a href="admin/index.html" class="nav-icon">
+                    <i class="fas fa-user"></i>
+                </a>
+                <a href="javascript:void(0)" class="nav-icon" onclick="openWishlistModal()">
+                    <i class="fas fa-heart"></i>
+                </a>
+                <button class="nav-icon store-selector" id="storeSelectorButton">
+                    <span id="storeSelectorLabel">Store</span>
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+                <a href="javascript:void(0)" class="nav-icon cart-link" onclick="openCartModal()">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-count">0</span>
+                </a>
+            </div>
+
+            <button class="menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Banners (Featured Categories) -->
+    <section class="hero-banners">
+        <div class="container">
+            <div class="banner-grid">
+                <div class="banner-item banner-large">
+                    <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=800&h=1000&fit=crop"
+                        alt="New Collection">
+                    <div class="banner-content">
+                        <h2>New Hijabs & Abayas</h2>
+                        <p>Elegant essentials for every day</p>
+                        <a href="products.html?filter=new" class="banner-btn">Shop Now</a>
+                    </div>
+                </div>
+                <div class="banner-item">
+                    <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=400&h=500&fit=crop"
+                        alt="Hijabs">
+                    <div class="banner-content">
+                        <h3>Premium Hijabs</h3>
+                        <a href="products.html?category=hijabs" class="banner-btn">View Hijabs</a>
+                    </div>
+                </div>
+                <div class="banner-item">
+                    <img src="https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?w=400&h=500&fit=crop"
+                        alt="Sale">
+                    <div class="banner-content">
+                        <h3>Accessories Edit</h3>
+                        <a href="products.html?category=accessories" class="banner-btn">Shop Accessories</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ads Carousel Section (Impact/Promotional) -->
+    <section class="ads-carousel-section">
+        <div class="container">
+            <div class="ads-carousel">
+                <div class="ads-grid" id="adsCarouselContainer">
+                    <!-- Ads will be loaded here as auto-swiper -->
+                </div>
+            </div>
+            <div class="carousel-dots" id="adsDots">
+                <!-- Dots will be generated dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- SHOP NEW IN Section -->
+    <section class="shop-section" id="new-in">
+        <div class="container">
+            <div class="section-header">
+                <h2>NEW ARRIVALS</h2>
+                <a href="products.html?filter=new" class="view-all">View all <i class="fas fa-arrow-right"></i></a>
+            </div>
+
+            <div class="category-shelf">
+                <div class="shelf-header">
+                    <h3>New Hijabs</h3>
+                    <a href="products.html?category=hijabs&filter=new" class="view-all">Shop Hijabs</a>
+                </div>
+                <div class="products-grid grid-layout" id="newInHijabs"></div>
+            </div>
+
+            <div class="category-shelf">
+                <div class="shelf-header">
+                    <h3>New Abayas</h3>
+                    <a href="products.html?category=abayas&filter=new" class="view-all">Shop Abayas</a>
+                </div>
+                <div class="products-grid grid-layout" id="newInAbayas"></div>
+            </div>
+
+            <div class="category-shelf">
+                <div class="shelf-header">
+                    <h3>New Accessories</h3>
+                    <a href="products.html?category=accessories&filter=new" class="view-all">Shop Accessories</a>
+                </div>
+                <div class="products-grid grid-layout" id="newInAccessories"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SHOP SALE Section -->
+    <section class="shop-section" id="sale">
+        <div class="container">
+            <div class="section-header">
+                <h2>SALE EDIT</h2>
+                <a href="products.html?filter=sale" class="view-all">View all <i class="fas fa-arrow-right"></i></a>
+            </div>
+
+            <div class="category-shelf">
+                <div class="shelf-header">
+                    <h3>Hijabs on Sale</h3>
+                    <a href="products.html?category=hijabs&filter=sale" class="view-all">Shop Hijabs</a>
+                </div>
+                <div class="products-grid grid-layout" id="saleHijabs"></div>
+            </div>
+
+            <div class="category-shelf">
+                <div class="shelf-header">
+                    <h3>Abayas on Sale</h3>
+                    <a href="products.html?category=abayas&filter=sale" class="view-all">Shop Abayas</a>
+                </div>
+                <div class="products-grid grid-layout" id="saleAbayas"></div>
+            </div>
+
+            <div class="category-shelf">
+                <div class="shelf-header">
+                    <h3>Accessories on Sale</h3>
+                    <a href="products.html?category=accessories&filter=sale" class="view-all">Shop Accessories</a>
+                </div>
+                <div class="products-grid grid-layout" id="saleAccessories"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section class="reviews-section">
+        <div class="container">
+            <div class="reviews-header">
+                <h3>Let customers speak for us</h3>
+                <div class="review-rating">
+                    <span class="stars">★★★★★</span>
+                    <span class="from-reviews" id="reviewCount">from 117 reviews</span>
+                </div>
+            </div>
+
+            <div class="reviews-carousel">
+                <div class="reviews-grid" id="reviewsContainer">
+                    <!-- Reviews will be loaded here as swiper -->
+                </div>
+            </div>
+            <div class="carousel-dots" id="reviewsDots">
+                <!-- Dots will be generated dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter-section">
+        <div class="container">
+            <h2>Let's get in touch</h2>
+            <p>Join our email list and be the first to know about new limited edition products, exclusive offers, and a
+                heads up on new things</p>
+            <form class="newsletter-form" id="newsletterForm">
+                <input type="email" placeholder="E-mail" required>
+                <button type="submit" class="newsletter-btn">
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h4>Shop</h4>
+                    <ul>
+                        <li><a href="products.html?category=hijabs">Hijabs</a></li>
+                        <li><a href="products.html?category=abayas">Abayas</a></li>
+                        <li><a href="products.html?category=accessories">Accessories</a></li>
+                        <li><a href="products.html?filter=new">New in</a></li>
+                        <li><a href="products.html?filter=sale">Sale</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Customer Care</h4>
+                    <ul>
+                        <li><a href="about.html">Our Story</a></li>
+                        <li><a href="#">My Account</a></li>
+                        <li><a href="#">Track Order</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Our Policy</h4>
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Returns & Refunds</a></li>
+                        <li><a href="#">Shipping & Delivery</a></li>
+                        <li><a href="#">Distance Sale Contract</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section footer-newsletter">
+                    <h4>Let's get in touch</h4>
+                    <p>Join our email list and be the first to know about new limited edition products, exclusive
+                        offers, and a heads up on new things</p>
+                    <form class="footer-newsletter-form" id="footerNewsletterForm">
+                        <input type="email" placeholder="E-mail" required>
+                        <button type="submit"><i class="fas fa-arrow-right"></i></button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="footer-social">
+                <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" aria-label="Pinterest"><i class="fab fa-pinterest-p"></i></a>
+                <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="footer-copyright">
+                    <p>&copy; 2026, KASHKHA.</p>
+                </div>
+                <div class="footer-language">
+                    <div class="footer-language-dropdown">
+                        <button class="language-selector">
+                            <span id="footerLangDisplay">English</span> <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="footer-language-menu" id="footerLanguageMenu">
+                            <a href="#" data-lang="en"><span class="flag">🇬🇧</span> English</a>
+                            <a href="#" data-lang="fr"><span class="flag">🇫🇷</span> Français</a>
+                            <a href="#" data-lang="it"><span class="flag">🇮🇹</span> Italiano</a>
+                            <a href="#" data-lang="de"><span class="flag">🇩🇪</span> Deutsch</a>
+                            <a href="#" data-lang="ru"><span class="flag">🇷🇺</span> Русский</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="footer-payments">
+                    <img src="https://cdn.shopify.com/shopifycloud/checkout-web/assets/0169695890db3db16bfe.svg"
+                        alt="American Express" class="payment-icon">
+                    <img src="https://cdn.shopify.com/shopifycloud/checkout-web/assets/ae9ceec48b1dc489596c.svg"
+                        alt="Apple Pay" class="payment-icon">
+                    <img src="https://cdn.shopify.com/shopifycloud/checkout-web/assets/37fc65d50b7370247e7e.svg"
+                        alt="Diners Club" class="payment-icon">
+                    <img src="https://cdn.shopify.com/shopifycloud/checkout-web/assets/f11b90c2972f3811f2d5.svg"
+                        alt="Discover" class="payment-icon">
+                    <img src="https://cdn.shopify.com/shopifycloud/checkout-web/assets/b3884ed4dc1d1c8f9f2d.svg"
+                        alt="Google Pay" class="payment-icon">
+                    <img src="https://cdn.shopify.com/shopifycloud/checkout-web/assets/0169695890db3db16bfe.svg"
+                        alt="Mastercard" class="payment-icon">
+                    <img src="https://cdn.shopify.com/shopifycloud/checkout-web/assets/5e3b05b68f3d31b87e84.svg"
+                        alt="Visa" class="payment-icon">
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Modal -->
+    <div class="modal" id="cartModal">
+        <div class="modal-content">
+            <button class="close-btn">&times;</button>
+            <h2>Shopping Cart</h2>
+            <div id="cartItems"></div>
+            <div class="cart-summary">
+                <p>Total: <strong id="cartTotal">₵0.00</strong></p>
+            </div>
+            <button class="btn btn-primary btn-block">Checkout</button>
+        </div>
+    </div>
+
+    <!-- Product Detail Modal -->
+    <div class="modal" id="productModal">
+        <div class="modal-content product-modal">
+            <button class="close-btn">&times;</button>
+            <div class="modal-grid">
+                <div class="modal-image">
+                    <img id="modalProductImage" src="" alt="Product">
+                </div>
+                <div class="modal-info">
+                    <h2 id="modalProductName"></h2>
+                    <p class="product-price" id="modalProductPrice"></p>
+                    <div class="product-rating">
+                        <span id="modalProductRating"></span>
+                    </div>
+                    <p id="modalProductDescription"></p>
+
+                    <div class="form-group">
+                        <label>Size:</label>
+                        <select id="modalProductSize">
+                            <option>Select Size</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Color:</label>
+                        <select id="modalProductColor">
+                            <option>Select Color</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Quantity:</label>
+                        <input type="number" id="modalProductQuantity" min="1" value="1">
+                    </div>
+
+                    <button class="btn btn-primary btn-block" id="addToCartBtn">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Translation Script -->
+    <script src="js/translate.js"></script>
+    <script src="js/store-manager.js"></script>
+    <script src="js/image-swiper.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>

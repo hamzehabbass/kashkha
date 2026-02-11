@@ -1,0 +1,21 @@
+{
+  "name": "kashkha-website",
+  "version": "1.0.0",
+  "description": "KASHKHA - Premium Clothing E-Commerce Website",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx http-server -p 8000 -c-1",
+    "dev": "npx http-server -p 8000 -c-1",
+    "test": "echo \"No tests configured\""
+  },
+  "keywords": [
+    "clothing",
+    "ecommerce",
+    "fashion",
+    "kashkha",
+    "accra",
+    "ghana"
+  ],
+  "author": "KASHKHA",
+  "license": "MIT"
+}

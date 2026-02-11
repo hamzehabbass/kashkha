@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop - KASHKHA Hijabs, Abayas & Accessories</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Translate API -->
+    <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+</head>
+<body>
+    <!-- Preloader -->
+    <div id="preloader">
+        <div class="preloader-content">
+            <img src="images/logo.jpeg" alt="KASHKHA" class="preloader-logo">
+            <div class="preloader-spinner"></div>
+            <p class="preloader-text">KASHKHA</p>
+        </div>
+    </div>
+    <!-- Google Translate Container (Hidden) -->
+    <div id="google_translate_element" style="display:none;"></div>
+    
+    <!-- Navigation - Summer Breeze Style -->
+    <nav class="navbar">
+        <div class="nav-top">
+            <div class="nav-left nav-menu">
+                <div class="nav-menu-header">
+                    <span class="nav-menu-title">Menu</span>
+                    <button class="nav-close" type="button" aria-label="Close menu">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="nav-item-dropdown">
+                    <a href="javascript:void(0)" class="nav-link-dropdown">Shop <i class="fas fa-chevron-down"></i></a>
+                    <div class="mega-menu">
+                        <div class="mega-menu-content">
+                            <div class="mega-menu-column">
+                                <h3>Abayas</h3>
+                                <ul>
+                                    <li><a href="products.html?category=abayas">Classic Abayas</a></li>
+                                    <li><a href="products.html?category=abayas">Open Abayas</a></li>
+                                    <li><a href="products.html?category=abayas">Kimono Abayas</a></li>
+                                    <li><a href="products.html?category=abayas">Prayer Sets</a></li>
+                                    <li><a href="products.html?category=abayas">Occasion Abayas</a></li>
+                                    <li><a href="products.html?category=abayas">Shop All Abayas</a></li>
+                                </ul>
+                            </div>
+                            <div class="mega-menu-column">
+                                <h3>Hijabs</h3>
+                                <ul>
+                                    <li><a href="products.html?category=modal-hijabs">Modal Hijabs</a></li>
+                                    <li><a href="products.html?category=chiffon-hijabs">Chiffon Hijabs</a></li>
+                                    <li><a href="products.html?category=mini-chiffon">Mini Chiffon Hijabs</a></li>
+                                    <li><a href="products.html?category=double-chiffon">Double Chiffon Hijabs</a></li>
+                                    <li><a href="products.html?category=pleated-chiffon">Pleated Chiffon Hijabs</a></li>
+                                    <li><a href="products.html?category=matching-sets">Matching Sets</a></li>
+                                    <li><a href="products.html?category=easy-breezy">Easy Breezy Hijabs</a></li>
+                                    <li><a href="products.html?category=pashmina">Pashmina Hijabs</a></li>
+                                    <li><a href="products.html?category=satin-crepe">Satin Crepe Hijabs</a></li>
+                                </ul>
+                            </div>
+                            <div class="mega-menu-column">
+                                <h3>Accessories</h3>
+                                <ul>
+                                    <li><a href="products.html?category=accessories">Hijab Magnets</a></li>
+                                    <li><a href="products.html?category=accessories">Pins & Brooches</a></li>
+                                    <li><a href="products.html?category=accessories">Undercaps</a></li>
+                                    <li><a href="products.html?category=accessories">Gift Sets</a></li>
+                                    <li><a href="products.html?category=accessories">Travel Kits</a></li>
+                                </ul>
+                            </div>
+                            <div class="mega-menu-column">
+                                <h3>Collection</h3>
+                                <ul>
+                                    <li><a href="products.html?collection=basics">Basics</a></li>
+                                    <li><a href="products.html?collection=linen">Linen Collection</a></li>
+                                    <li><a href="products.html?collection=ramadan">Ramadan Collection</a></li>
+                                    <li><a href="products.html?collection=eid">Eid Collection</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <a href="products.html?filter=new">New In</a>
+                <a href="products.html?filter=sale">Sale</a>
+                <a href="contact.html">Contact</a>
+            </div>
+
+            <div class="logo-center">
+                <a href="index.html" class="logo-link">
+                    <img src="images/logo.jpeg" alt="KASHKHA" class="logo-image">
+                    <span class="logo-text">KASHKHA</span>
+                </a>
+            </div>
+
+            <div class="nav-right">
+                <div class="language-dropdown">
+                    <button class="nav-link" id="langToggle">
+                        <i class="fas fa-globe"></i> <span id="currentLang">EN</span> <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="language-menu" id="languageMenu">
+                        <a href="#" data-lang="en"><span class="flag">🇬🇧</span> English</a>
+                        <a href="#" data-lang="fr"><span class="flag">🇫🇷</span> Français</a>
+                        <a href="#" data-lang="it"><span class="flag">🇮🇹</span> Italiano</a>
+                        <a href="#" data-lang="de"><span class="flag">🇩🇪</span> Deutsch</a>
+                        <a href="#" data-lang="ru"><span class="flag">🇷🇺</span> Русский</a>
+                    </div>
+                </div>
+                <a href="javascript:void(0)" class="nav-icon" onclick="openSearchModal()">
+                    <i class="fas fa-search"></i>
+                </a>
+                <a href="admin/index.html" class="nav-icon">
+                    <i class="fas fa-user"></i>
+                </a>
+                <a href="javascript:void(0)" class="nav-icon" onclick="openWishlistModal()">
+                    <i class="fas fa-heart"></i>
+                </a>
+                <button class="nav-icon store-selector" id="storeSelectorButton">
+                    <span id="storeSelectorLabel">Store</span>
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+                <a href="javascript:void(0)" class="nav-icon cart-link" onclick="openCartModal()">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-count">0</span>
+                </a>
+            </div>
+
+            <button class="menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Our Collection</h1>
+            <p>Discover our curated selection of hijabs, abayas, and accessories</p>
+        </div>
+    </section>
+
+    <!-- Shop Section -->
+    <section class="shop-section">
+        <div class="container shop-container">
+            <!-- Sidebar Filters -->
+            <aside class="sidebar">
+                <div class="filter-section">
+                    <h3>Filter Products</h3>
+                    
+                    <div class="filter-group">
+                        <h4>Category</h4>
+                        <label><input type="checkbox" class="category-filter" value="hijabs"> Hijabs</label>
+                        <label><input type="checkbox" class="category-filter" value="abayas"> Abayas</label>
+                        <label><input type="checkbox" class="category-filter" value="accessories"> Accessories</label>
+                    </div>
+
+                    <div class="filter-group" id="typeFilterGroup">
+                        <h4>Type</h4>
+                        <div id="typeFilterOptions"></div>
+                    </div>
+
+                    <div class="filter-group">
+                        <h4>Price Range</h4>
+                        <input type="range" class="price-filter" min="0" max="500" value="500">
+                        <p>Up to ₵<span id="priceValue">500</span></p>
+                    </div>
+
+                    <div class="filter-group">
+                        <h4>Size</h4>
+                        <label><input type="checkbox" class="size-filter" value="XS"> XS</label>
+                        <label><input type="checkbox" class="size-filter" value="S"> S</label>
+                        <label><input type="checkbox" class="size-filter" value="M"> M</label>
+                        <label><input type="checkbox" class="size-filter" value="L"> L</label>
+                        <label><input type="checkbox" class="size-filter" value="XL"> XL</label>
+                        <label><input type="checkbox" class="size-filter" value="XXL"> XXL</label>
+                    </div>
+
+                    <div class="filter-group">
+                        <h4>Color</h4>
+                        <label><input type="checkbox" class="color-filter" value="black"> Black</label>
+                        <label><input type="checkbox" class="color-filter" value="white"> White</label>
+                        <label><input type="checkbox" class="color-filter" value="blue"> Blue</label>
+                        <label><input type="checkbox" class="color-filter" value="red"> Red</label>
+                        <label><input type="checkbox" class="color-filter" value="green"> Green</label>
+                        <label><input type="checkbox" class="color-filter" value="multicolor"> Multicolor</label>
+                    </div>
+
+                    <button class="btn btn-secondary btn-block" id="resetFilters">Clear Filters</button>
+                </div>
+            </aside>
+
+            <!-- Products Grid -->
+            <main class="products-main">
+                <div class="products-header">
+                    <p id="productCount"></p>
+                    <select id="sortSelect">
+                        <option value="newest">Newest</option>
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="price-high">Price: High to Low</option>
+                        <option value="popular">Most Popular</option>
+                    </select>
+                </div>
+
+                <div class="products-grid grid-layout" id="productsGrid">
+                    <!-- Products will be loaded here -->
+                </div>
+
+                <div id="noProducts" class="no-products">
+                    <p>No products found. Try adjusting your filters.</p>
+                </div>
+            </main>
+        </div>
+    </section>
+
+    <!-- Ad Section -->
+    <section class="ad-banner" id="shopAdBanner">
+        <!-- Ads will be inserted here dynamically -->
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h4>Shop</h4>
+                    <ul>
+                        <li><a href="products.html?category=hijabs">Hijabs</a></li>
+                        <li><a href="products.html?category=abayas">Abayas</a></li>
+                        <li><a href="products.html?category=accessories">Accessories</a></li>
+                        <li><a href="products.html?filter=new">New in</a></li>
+                        <li><a href="products.html?filter=sale">Sale</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Customer Care</h4>
+                    <ul>
+                        <li><a href="about.html">Our Story</a></li>
+                        <li><a href="#">My Account</a></li>
+                        <li><a href="#">Track Order</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Our Policy</h4>
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Returns & Refunds</a></li>
+                        <li><a href="#">Shipping & Delivery</a></li>
+                        <li><a href="#">Distance Sale Contract</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section footer-newsletter">
+                    <h4>Let's get in touch</h4>
+                    <p>Join our email list and be the first to know about new limited edition products, exclusive offers, and a heads up on new things</p>
+                    <form class="footer-newsletter-form" id="footerNewsletterForm">
+                        <input type="email" placeholder="E-mail" required>
+                        <button type="submit"><i class="fas fa-arrow-right"></i></button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="footer-social">
+                <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" aria-label="Pinterest"><i class="fab fa-pinterest-p"></i></a>
+                <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="footer-copyright">
+                    <p>&copy; 2026, KASHKHA.</p>
+                </div>
+                <div class="footer-language">
+                    <div class="footer-language-dropdown">
+                        <button class="language-selector">
+                            <span id="footerLangDisplay">English</span> <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="footer-language-menu" id="footerLanguageMenu">
+                            <a href="#" data-lang="en"><span class="flag">🇬🇧</span> English</a>
+                            <a href="#" data-lang="fr"><span class="flag">🇫🇷</span> Français</a>
+                            <a href="#" data-lang="it"><span class="flag">🇮🇹</span> Italiano</a>
+                            <a href="#" data-lang="de"><span class="flag">🇩🇪</span> Deutsch</a>
+                            <a href="#" data-lang="ru"><span class="flag">🇷🇺</span> Русский</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="footer-payments">
+                    <img src="https://cdn.shopify.com/shopifycloud/checkout-web/assets/0169695890db3db16bfe.svg"
+                        alt="American Express" class="payment-icon">
+                    <img src="https://cdn.shopify.com/shopifycloud/checkout-web/assets/ae9ceec48b1dc489596c.svg"
+                        alt="Apple Pay" class="payment-icon">
+                    <img src="https://cdn.shopify.com/shopifycloud/checkout-web/assets/37fc65d50b7370247e7e.svg"
+                        alt="Diners Club" class="payment-icon">
+                    <img src="https://cdn.shopify.com/shopifycloud/checkout-web/assets/f11b90c2972f3811f2d5.svg"
+                        alt="Discover" class="payment-icon">
+                    <img src="https://cdn.shopify.com/shopifycloud/checkout-web/assets/b3884ed4dc1d1c8f9f2d.svg"
+                        alt="Google Pay" class="payment-icon">
+                    <img src="https://cdn.shopify.com/shopifycloud/checkout-web/assets/0169695890db3db16bfe.svg"
+                        alt="Mastercard" class="payment-icon">
+                    <img src="https://cdn.shopify.com/shopifycloud/checkout-web/assets/5e3b05b68f3d31b87e84.svg"
+                        alt="Visa" class="payment-icon">
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Product Detail Modal -->
+    <div class="modal" id="productModal">
+        <div class="modal-content product-detail">
+            <button class="close-btn">&times;</button>
+            <div class="product-detail-content">
+                <div class="product-image">
+                    <img src="" alt="" id="modalProductImage">
+                </div>
+                <div class="product-info">
+                    <h2 id="modalProductName"></h2>
+                    <p class="product-price" id="modalProductPrice"></p>
+                    <p class="product-description" id="modalProductDescription"></p>
+                    
+                    <div class="product-options">
+                        <div class="option-group">
+                            <label>Size:</label>
+                            <select id="modalProductSize">
+                                <option>Select Size</option>
+                            </select>
+                        </div>
+                        <div class="option-group">
+                            <label>Color:</label>
+                            <select id="modalProductColor">
+                                <option>Select Color</option>
+                            </select>
+                        </div>
+                        <div class="option-group">
+                            <label>Quantity:</label>
+                            <input type="number" id="modalProductQuantity" min="1" value="1">
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primary btn-block" id="addToCartBtn">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Modal -->
+    <div class="modal" id="cartModal">
+        <div class="modal-content">
+            <button class="close-btn">&times;</button>
+            <h2>Shopping Cart</h2>
+            <div id="cartItems"></div>
+            <div class="cart-summary">
+                <p>Total: <strong id="cartTotal">₵0.00</strong></p>
+            </div>
+            <button class="btn btn-primary btn-block">Checkout</button>
+        </div>
+    </div>
+
+    <!-- Translation Script -->
+    <script src="js/translate.js"></script>
+
+    <!-- Preloader Script -->
+    <script src="js/preloader.js"></script>
+
+    <script src="js/store-manager.js"></script>
+    <script src="js/image-swiper.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/shop.js"></script>
+</body>
+</html>

@@ -1,0 +1,1235 @@
+﻿[
+    {
+        "id":  1,
+        "name":  "Elegant Floral Abaya",
+        "category":  "abayas",
+        "price":  129.99,
+        "image":  "https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=600\u0026h=800\u0026fit=crop",
+        "description":  "Beautifully embroidered floral abaya with flowing silhouette. Perfect for special occasions.",
+        "sizes":  [
+                      "S",
+                      "M",
+                      "L",
+                      "XL"
+                  ],
+        "colors":  [
+                       "Black",
+                       "Navy",
+                       "Burgundy"
+                   ],
+        "stock":  35,
+        "featured":  true,
+        "rating":  4.9,
+        "sale":  true,
+        "new":  true,
+        "colorImages":  [
+                            {
+                                "color":  "Black",
+                                "images":  [
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=600\u0026h=800\u0026fit=crop"
+                                               },
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1609505848912-b7c3b8b4beda?w=600\u0026h=800\u0026fit=crop"
+                                               }
+                                           ]
+                            },
+                            {
+                                "color":  "Navy",
+                                "images":  [
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1585487000160-6ebcfceb0d03?w=600\u0026h=800\u0026fit=crop"
+                                               },
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1601924994987-69e26d50dc26?w=600\u0026h=800\u0026fit=crop"
+                                               }
+                                           ]
+                            },
+                            {
+                                "color":  "Burgundy",
+                                "images":  [
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1564859228273-274232fdb516?w=600\u0026h=800\u0026fit=crop"
+                                               },
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=600\u0026h=800\u0026fit=crop"
+                                               }
+                                           ]
+                            }
+                        ],
+        "salePrice":  110.49
+    },
+    {
+        "id":  2,
+        "name":  "Premium Silk Chiffon Hijab",
+        "category":  "chiffon-hijabs",
+        "price":  45.99,
+        "image":  "https://images.unsplash.com/photo-1583292650898-7d22cd27ca6f?w=600\u0026h=800\u0026fit=crop",
+        "description":  "Luxurious silk chiffon hijab with smooth texture and elegant drape. Perfect for everyday wear.",
+        "sizes":  [
+                      "One Size"
+                  ],
+        "colors":  [
+                       "Black",
+                       "Navy",
+                       "Burgundy",
+                       "Beige",
+                       "White",
+                       "Emerald"
+                   ],
+        "stock":  100,
+        "featured":  true,
+        "rating":  4.8,
+        "sale":  true,
+        "new":  true,
+        "colorImages":  [
+                            {
+                                "color":  "Black",
+                                "images":  [
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1583292650898-7d22cd27ca6f?w=600\u0026h=800\u0026fit=crop"
+                                               },
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=600\u0026h=800\u0026fit=crop"
+                                               }
+                                           ]
+                            },
+                            {
+                                "color":  "Navy",
+                                "images":  [
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1585487000160-6ebcfceb0d03?w=600\u0026h=800\u0026fit=crop"
+                                               },
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1601924994987-69e26d50dc26?w=600\u0026h=800\u0026fit=crop"
+                                               }
+                                           ]
+                            },
+                            {
+                                "color":  "Burgundy",
+                                "images":  [
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1564859228273-274232fdb516?w=600\u0026h=800\u0026fit=crop"
+                                               },
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=600\u0026h=800\u0026fit=crop"
+                                               }
+                                           ]
+                            },
+                            {
+                                "color":  "Beige",
+                                "images":  [
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?w=600\u0026h=800\u0026fit=crop"
+                                               },
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1624206112918-f140f087f9b5?w=600\u0026h=800\u0026fit=crop"
+                                               }
+                                           ]
+                            },
+                            {
+                                "color":  "White",
+                                "images":  [
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1610652492995-87ba4246da94?w=600\u0026h=800\u0026fit=crop"
+                                               },
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1556905055-8f358a7a47b2?w=600\u0026h=800\u0026fit=crop"
+                                               }
+                                           ]
+                            },
+                            {
+                                "color":  "Emerald",
+                                "images":  [
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1493612276216-ee3925e6772c?w=600\u0026h=800\u0026fit=crop"
+                                               },
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1506755855726-0421976bea93?w=600\u0026h=800\u0026fit=crop"
+                                               }
+                                           ]
+                            }
+                        ],
+        "salePrice":  39.09
+    },
+    {
+        "id":  3,
+        "name":  "Classic Open Abaya",
+        "category":  "abayas",
+        "price":  99.99,
+        "image":  "https://images.unsplash.com/photo-1585487000160-6ebcfceb0d03?w=600\u0026h=800\u0026fit=crop",
+        "description":  "Timeless open abaya with elegant front drape. Versatile pieces for any wardrobe.",
+        "sizes":  [
+                      "S",
+                      "M",
+                      "L",
+                      "XL"
+                  ],
+        "colors":  [
+                       "Black",
+                       "Grey",
+                       "Chocolate Brown"
+                   ],
+        "stock":  50,
+        "featured":  true,
+        "rating":  4.7,
+        "sale":  true,
+        "new":  false,
+        "colorImages":  [
+                            {
+                                "color":  "Black",
+                                "images":  [
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1585487000160-6ebcfceb0d03?w=600\u0026h=800\u0026fit=crop"
+                                               },
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1495521821757-a1efb6729352?w=600\u0026h=800\u0026fit=crop"
+                                               }
+                                           ]
+                            },
+                            {
+                                "color":  "Grey",
+                                "images":  [
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1489987046614-6f3ee9b6feb6?w=600\u0026h=800\u0026fit=crop"
+                                               },
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1506629082632-9ee819453449?w=600\u0026h=800\u0026fit=crop"
+                                               }
+                                           ]
+                            },
+                            {
+                                "color":  "Chocolate Brown",
+                                "images":  [
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600\u0026h=800\u0026fit=crop"
+                                               },
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1578149102327-636e55bc93ce?w=600\u0026h=800\u0026fit=crop"
+                                               }
+                                           ]
+                            }
+                        ],
+        "salePrice":  84.99
+    },
+    {
+        "id":  4,
+        "name":  "Pleated Chiffon Hijab Set",
+        "category":  "pleated-chiffon",
+        "price":  52.99,
+        "image":  "https://images.unsplash.com/photo-1601924994987-69e26d50dc26?w=600\u0026h=800\u0026fit=crop",
+        "description":  "Elegant pleated chiffon hijab with matching undercap. Adds texture and dimension.",
+        "sizes":  [
+                      "One Size"
+                  ],
+        "colors":  [
+                       "Dusty Rose",
+                       "Mint",
+                       "Lavender",
+                       "Pearl"
+                   ],
+        "stock":  60,
+        "featured":  false,
+        "rating":  4.6,
+        "sale":  true,
+        "new":  true,
+        "colorImages":  [
+                            {
+                                "color":  "Dusty Rose",
+                                "images":  [
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1601924994987-69e26d50dc26?w=600\u0026h=800\u0026fit=crop"
+                                               },
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1529139574575-be00481b0055?w=600\u0026h=800\u0026fit=crop"
+                                               }
+                                           ]
+                            },
+                            {
+                                "color":  "Mint",
+                                "images":  [
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1529139574575-be00481b0055?w=600\u0026h=800\u0026fit=crop"
+                                               },
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1518818608949-7b3066cdc723?w=600\u0026h=800\u0026fit=crop"
+                                               }
+                                           ]
+                            },
+                            {
+                                "color":  "Lavender",
+                                "images":  [
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1518818608949-7b3066cdc723?w=600\u0026h=800\u0026fit=crop"
+                                               },
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1509631179647-0177331693ae?w=600\u0026h=800\u0026fit=crop"
+                                               }
+                                           ]
+                            },
+                            {
+                                "color":  "Pearl",
+                                "images":  [
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1509631179647-0177331693ae?w=600\u0026h=800\u0026fit=crop"
+                                               },
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1595825712997-d71bc9d1d307?w=600\u0026h=800\u0026fit=crop"
+                                               }
+                                           ]
+                            }
+                        ],
+        "salePrice":  45.04
+    },
+    {
+        "id":  5,
+        "name":  "Double Chiffon Hijab",
+        "category":  "double-chiffon",
+        "price":  39.99,
+        "image":  "https://images.unsplash.com/photo-1583744999674-e2d68e6ba20c?w=600\u0026h=800\u0026fit=crop",
+        "description":  "Lightweight double-layered chiffon hijab. Extra coverage with minimal weight.",
+        "sizes":  [
+                      "One Size"
+                  ],
+        "colors":  [
+                       "Black",
+                       "White",
+                       "Nude",
+                       "Dusty Pink",
+                       "Sage"
+                   ],
+        "stock":  80,
+        "featured":  false,
+        "rating":  4.6,
+        "sale":  true,
+        "new":  true,
+        "colorImages":  [
+                            {
+                                "color":  "Black",
+                                "images":  [
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1583744999674-e2d68e6ba20c?w=600\u0026h=800\u0026fit=crop"
+                                               },
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1584281570433-461faab70bb9?w=600\u0026h=800\u0026fit=crop"
+                                               }
+                                           ]
+                            },
+                            {
+                                "color":  "White",
+                                "images":  [
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1584281570433-461faab70bb9?w=600\u0026h=800\u0026fit=crop"
+                                               },
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1584622181563-430f63602d4b?w=600\u0026h=800\u0026fit=crop"
+                                               }
+                                           ]
+                            },
+                            {
+                                "color":  "Nude",
+                                "images":  [
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1584622181563-430f63602d4b?w=600\u0026h=800\u0026fit=crop"
+                                               },
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=600\u0026h=800\u0026fit=crop"
+                                               }
+                                           ]
+                            },
+                            {
+                                "color":  "Dusty Pink",
+                                "images":  [
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=600\u0026h=800\u0026fit=crop"
+                                               },
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1599599810694-b3fa50be5716?w=600\u0026h=800\u0026fit=crop"
+                                               }
+                                           ]
+                            },
+                            {
+                                "color":  "Sage",
+                                "images":  [
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1599599810694-b3fa50be5716?w=600\u0026h=800\u0026fit=crop"
+                                               },
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=600\u0026h=800\u0026fit=crop"
+                                               }
+                                           ]
+                            }
+                        ],
+        "salePrice":  33.99
+    },
+    {
+        "id":  6,
+        "name":  "Modal Hijab Collection",
+        "category":  "modal-hijabs",
+        "price":  35.99,
+        "image":  "https://images.unsplash.com/photo-1624206112918-f140f087f9b5?w=600\u0026h=800\u0026fit=crop",
+        "description":  "Soft, breathable modal fabric hijabs. Perfect for everyday comfort.",
+        "sizes":  [
+                      "One Size"
+                  ],
+        "colors":  [
+                       "Black",
+                       "Navy",
+                       "Olive Green",
+                       "Caramel",
+                       "Charcoal"
+                   ],
+        "stock":  90,
+        "featured":  true,
+        "rating":  4.8,
+        "sale":  true,
+        "new":  true,
+        "colorImages":  [
+                            {
+                                "color":  "Black",
+                                "images":  [
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1624206112918-f140f087f9b5?w=600\u0026h=800\u0026fit=crop"
+                                               },
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1618541213063-11007a0db925?w=600\u0026h=800\u0026fit=crop"
+                                               }
+                                           ]
+                            },
+                            {
+                                "color":  "Navy",
+                                "images":  [
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1618541213063-11007a0db925?w=600\u0026h=800\u0026fit=crop"
+                                               },
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1598061754838-ca0f3e29bce0?w=600\u0026h=800\u0026fit=crop"
+                                               }
+                                           ]
+                            },
+                            {
+                                "color":  "Olive Green",
+                                "images":  [
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1598061754838-ca0f3e29bce0?w=600\u0026h=800\u0026fit=crop"
+                                               },
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600\u0026h=800\u0026fit=crop"
+                                               }
+                                           ]
+                            },
+                            {
+                                "color":  "Caramel",
+                                "images":  [
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600\u0026h=800\u0026fit=crop"
+                                               },
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1542272604-787c62d465d1?w=600\u0026h=800\u0026fit=crop"
+                                               }
+                                           ]
+                            },
+                            {
+                                "color":  "Charcoal",
+                                "images":  [
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1542272604-787c62d465d1?w=600\u0026h=800\u0026fit=crop"
+                                               },
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=600\u0026h=800\u0026fit=crop"
+                                               }
+                                           ]
+                            }
+                        ],
+        "salePrice":  30.59
+    },
+    {
+        "id":  7,
+        "name":  "Satin Crepe Luxury Hijab",
+        "category":  "satin-crepe",
+        "price":  64.99,
+        "image":  "https://images.unsplash.com/photo-1610652492995-87ba4246da94?w=600\u0026h=800\u0026fit=crop",
+        "description":  "Premium satin crepe hijab with luxurious sheen. Perfect for special occasions.",
+        "sizes":  [
+                      "One Size"
+                  ],
+        "colors":  [
+                       "Champagne",
+                       "Rose Gold",
+                       "Burgundy",
+                       "Emerald",
+                       "Navy"
+                   ],
+        "stock":  45,
+        "featured":  true,
+        "rating":  4.9,
+        "sale":  true,
+        "new":  true,
+        "colorImages":  [
+                            {
+                                "color":  "Champagne",
+                                "images":  [
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1610652492995-87ba4246da94?w=600\u0026h=800\u0026fit=crop"
+                                               },
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1614613535308-eb5fbd8223e8?w=600\u0026h=800\u0026fit=crop"
+                                               }
+                                           ]
+                            },
+                            {
+                                "color":  "Rose Gold",
+                                "images":  [
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1614613535308-eb5fbd8223e8?w=600\u0026h=800\u0026fit=crop"
+                                               },
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1517631379854-d0c7fb4ceab5?w=600\u0026h=800\u0026fit=crop"
+                                               }
+                                           ]
+                            },
+                            {
+                                "color":  "Burgundy",
+                                "images":  [
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1517631379854-d0c7fb4ceab5?w=600\u0026h=800\u0026fit=crop"
+                                               },
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1492707892657-8ca18f7fb333?w=600\u0026h=800\u0026fit=crop"
+                                               }
+                                           ]
+                            },
+                            {
+                                "color":  "Emerald",
+                                "images":  [
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1492707892657-8ca18f7fb333?w=600\u0026h=800\u0026fit=crop"
+                                               },
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1539619698434-ded2cfaba6a5?w=600\u0026h=800\u0026fit=crop"
+                                               }
+                                           ]
+                            },
+                            {
+                                "color":  "Navy",
+                                "images":  [
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1539619698434-ded2cfaba6a5?w=600\u0026h=800\u0026fit=crop"
+                                               },
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1514432324607-2e467f4af445?w=600\u0026h=800\u0026fit=crop"
+                                               }
+                                           ]
+                            }
+                        ],
+        "salePrice":  55.24
+    },
+    {
+        "id":  8,
+        "name":  "Pashmina Shawl Hijab",
+        "category":  "pashmina",
+        "price":  58.99,
+        "image":  "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=600\u0026h=800\u0026fit=crop",
+        "description":  "Soft pashmina shawl hijab with beautiful texture. Can be styled multiple ways.",
+        "sizes":  [
+                      "One Size"
+                  ],
+        "colors":  [
+                       "Camel",
+                       "Grey",
+                       "Burgundy",
+                       "Navy",
+                       "Black"
+                   ],
+        "stock":  55,
+        "featured":  false,
+        "rating":  4.7,
+        "sale":  true,
+        "new":  true,
+        "colorImages":  [
+                            {
+                                "color":  "Camel",
+                                "images":  [
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=600\u0026h=800\u0026fit=crop"
+                                               },
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1641195853828-8c5dcd1fb227?w=600\u0026h=800\u0026fit=crop"
+                                               }
+                                           ]
+                            },
+                            {
+                                "color":  "Grey",
+                                "images":  [
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1641195853828-8c5dcd1fb227?w=600\u0026h=800\u0026fit=crop"
+                                               },
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1573496359142-b8d1d4c0f4a6?w=600\u0026h=800\u0026fit=crop"
+                                               }
+                                           ]
+                            },
+                            {
+                                "color":  "Burgundy",
+                                "images":  [
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1573496359142-b8d1d4c0f4a6?w=600\u0026h=800\u0026fit=crop"
+                                               },
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1502716898657-f107b52f9f69?w=600\u0026h=800\u0026fit=crop"
+                                               }
+                                           ]
+                            },
+                            {
+                                "color":  "Navy",
+                                "images":  [
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1502716898657-f107b52f9f69?w=600\u0026h=800\u0026fit=crop"
+                                               },
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1596215583916-20c0059266e3?w=600\u0026h=800\u0026fit=crop"
+                                               }
+                                           ]
+                            },
+                            {
+                                "color":  "Black",
+                                "images":  [
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1596215583916-20c0059266e3?w=600\u0026h=800\u0026fit=crop"
+                                               },
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1571746882779-d28fc9a48b4c?w=600\u0026h=800\u0026fit=crop"
+                                               }
+                                           ]
+                            }
+                        ],
+        "salePrice":  50.14
+    },
+    {
+        "id":  9,
+        "name":  "Mini Chiffon Hijab",
+        "category":  "mini-chiffon",
+        "price":  32.99,
+        "image":  "https://images.unsplash.com/photo-1586363104985-fbb47c84d744?w=600\u0026h=800\u0026fit=crop",
+        "description":  "Lightweight mini chiffon hijab perfect for layering and styling.",
+        "sizes":  [
+                      "One Size"
+                  ],
+        "colors":  [
+                       "Black",
+                       "Navy",
+                       "Rose",
+                       "Peach",
+                       "Sky Blue"
+                   ],
+        "stock":  70,
+        "featured":  false,
+        "rating":  4.5,
+        "sale":  true,
+        "new":  false,
+        "colorImages":  [
+                            {
+                                "color":  "Black",
+                                "images":  [
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1586363104985-fbb47c84d744?w=600\u0026h=800\u0026fit=crop"
+                                               },
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1567306226416-28f0efdc88ce?w=600\u0026h=800\u0026fit=crop"
+                                               }
+                                           ]
+                            },
+                            {
+                                "color":  "Navy",
+                                "images":  [
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1567306226416-28f0efdc88ce?w=600\u0026h=800\u0026fit=crop"
+                                               },
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1569163139394-de4798aa62b1?w=600\u0026h=800\u0026fit=crop"
+                                               }
+                                           ]
+                            },
+                            {
+                                "color":  "Rose",
+                                "images":  [
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1569163139394-de4798aa62b1?w=600\u0026h=800\u0026fit=crop"
+                                               },
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1574472537141-3f47e3320046?w=600\u0026h=800\u0026fit=crop"
+                                               }
+                                           ]
+                            },
+                            {
+                                "color":  "Peach",
+                                "images":  [
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1574472537141-3f47e3320046?w=600\u0026h=800\u0026fit=crop"
+                                               },
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1544568100-847a948585b0?w=600\u0026h=800\u0026fit=crop"
+                                               }
+                                           ]
+                            },
+                            {
+                                "color":  "Sky Blue",
+                                "images":  [
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1544568100-847a948585b0?w=600\u0026h=800\u0026fit=crop"
+                                               },
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1447621334519-751861a3a2e0?w=600\u0026h=800\u0026fit=crop"
+                                               }
+                                           ]
+                            }
+                        ],
+        "salePrice":  28.04
+    },
+    {
+        "id":  10,
+        "name":  "Easy Breezy Summer Hijab",
+        "category":  "easy-breezy",
+        "price":  42.99,
+        "image":  "https://images.unsplash.com/photo-1556905055-8f358a7a47b2?w=600\u0026h=800\u0026fit=crop",
+        "description":  "Lightweight and breathable hijab perfect for warm weather. Easy to style.",
+        "sizes":  [
+                      "One Size"
+                  ],
+        "colors":  [
+                       "Sky Blue",
+                       "Coral",
+                       "Mint",
+                       "Lilac",
+                       "Peach"
+                   ],
+        "stock":  70,
+        "featured":  false,
+        "rating":  4.7,
+        "sale":  true,
+        "new":  false,
+        "colorImages":  [
+                            {
+                                "color":  "Sky Blue",
+                                "images":  [
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1556905055-8f358a7a47b2?w=600\u0026h=800\u0026fit=crop"
+                                               },
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600\u0026h=800\u0026fit=crop"
+                                               }
+                                           ]
+                            },
+                            {
+                                "color":  "Coral",
+                                "images":  [
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600\u0026h=800\u0026fit=crop"
+                                               },
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1516139008433-be8ed0bdf5d8?w=600\u0026h=800\u0026fit=crop"
+                                               }
+                                           ]
+                            },
+                            {
+                                "color":  "Mint",
+                                "images":  [
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1516139008433-be8ed0bdf5d8?w=600\u0026h=800\u0026fit=crop"
+                                               },
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1548690596-f87c6c1ded21?w=600\u0026h=800\u0026fit=crop"
+                                               }
+                                           ]
+                            },
+                            {
+                                "color":  "Lilac",
+                                "images":  [
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1548690596-f87c6c1ded21?w=600\u0026h=800\u0026fit=crop"
+                                               },
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1548365328-fcd5c151b3b9?w=600\u0026h=800\u0026fit=crop"
+                                               }
+                                           ]
+                            },
+                            {
+                                "color":  "Peach",
+                                "images":  [
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1548365328-fcd5c151b3b9?w=600\u0026h=800\u0026fit=crop"
+                                               },
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=600\u0026h=800\u0026fit=crop"
+                                               }
+                                           ]
+                            }
+                        ],
+        "salePrice":  36.54
+    },
+    {
+        "id":  11,
+        "name":  "Matching Hijab \u0026 Abaya Set",
+        "category":  "matching-sets",
+        "price":  149.99,
+        "image":  "https://images.unsplash.com/photo-1609505848912-b7c3b8b4beda?w=600\u0026h=800\u0026fit=crop",
+        "description":  "Elegant matching hijab and abaya set. Coordinated colors for a polished look.",
+        "sizes":  [
+                      "S",
+                      "M",
+                      "L",
+                      "XL"
+                  ],
+        "colors":  [
+                       "Black",
+                       "Navy",
+                       "Charcoal",
+                       "Mocha"
+                   ],
+        "stock":  30,
+        "featured":  true,
+        "rating":  4.9,
+        "sale":  true,
+        "new":  true,
+        "colorImages":  [
+                            {
+                                "color":  "Black",
+                                "images":  [
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1609505848912-b7c3b8b4beda?w=600\u0026h=800\u0026fit=crop"
+                                               },
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1465639066615-a37141f5fbec?w=600\u0026h=800\u0026fit=crop"
+                                               }
+                                           ]
+                            },
+                            {
+                                "color":  "Navy",
+                                "images":  [
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1465639066615-a37141f5fbec?w=600\u0026h=800\u0026fit=crop"
+                                               },
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1503381611308-d75cecdc0f20?w=600\u0026h=800\u0026fit=crop"
+                                               }
+                                           ]
+                            },
+                            {
+                                "color":  "Charcoal",
+                                "images":  [
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1503381611308-d75cecdc0f20?w=600\u0026h=800\u0026fit=crop"
+                                               },
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600\u0026h=800\u0026fit=crop"
+                                               }
+                                           ]
+                            },
+                            {
+                                "color":  "Mocha",
+                                "images":  [
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600\u0026h=800\u0026fit=crop"
+                                               },
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=600\u0026h=800\u0026fit=crop"
+                                               }
+                                           ]
+                            }
+                        ],
+        "salePrice":  127.49
+    },
+    {
+        "id":  12,
+        "name":  "Pleated Chiffon Hijab",
+        "category":  "pleated-chiffon",
+        "price":  48.99,
+        "image":  "https://images.unsplash.com/photo-1592078615290-033ee584e267?w=600\u0026h=800\u0026fit=crop",
+        "description":  "Beautiful pleated design with matching accessories. Perfect gift set.",
+        "sizes":  [
+                      "One Size"
+                  ],
+        "colors":  [
+                       "Black",
+                       "Wine",
+                       "Teal",
+                       "Gold"
+                   ],
+        "stock":  45,
+        "featured":  true,
+        "rating":  4.7,
+        "sale":  true,
+        "new":  true,
+        "colorImages":  [
+                            {
+                                "color":  "Black",
+                                "images":  [
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1592078615290-033ee584e267?w=600\u0026h=800\u0026fit=crop"
+                                               },
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1597927283269-c4fb64bf8a3c?w=600\u0026h=800\u0026fit=crop"
+                                               }
+                                           ]
+                            },
+                            {
+                                "color":  "Wine",
+                                "images":  [
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1597927283269-c4fb64bf8a3c?w=600\u0026h=800\u0026fit=crop"
+                                               },
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1583521214183-8b0d3d0d2f3a?w=600\u0026h=800\u0026fit=crop"
+                                               }
+                                           ]
+                            },
+                            {
+                                "color":  "Teal",
+                                "images":  [
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1583521214183-8b0d3d0d2f3a?w=600\u0026h=800\u0026fit=crop"
+                                               },
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1552062407-291eea8d58cd?w=600\u0026h=800\u0026fit=crop"
+                                               }
+                                           ]
+                            },
+                            {
+                                "color":  "Gold",
+                                "images":  [
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1552062407-291eea8d58cd?w=600\u0026h=800\u0026fit=crop"
+                                               },
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=600\u0026h=800\u0026fit=crop"
+                                               }
+                                           ]
+                            }
+                        ],
+        "salePrice":  41.64
+    },
+    {
+        "id":  13,
+        "name":  "Kimono Abaya",
+        "category":  "abayas",
+        "price":  119.99,
+        "image":  "https://images.unsplash.com/photo-1595820345963-ff4fcce94b88?w=600\u0026h=800\u0026fit=crop",
+        "description":  "Modern kimono-style abaya with flowing sleeves. Perfect for casual elegance.",
+        "sizes":  [
+                      "S",
+                      "M",
+                      "L",
+                      "XL"
+                  ],
+        "colors":  [
+                       "Black",
+                       "Beige",
+                       "Olive"
+                   ],
+        "stock":  40,
+        "featured":  true,
+        "rating":  4.8,
+        "sale":  true,
+        "new":  true,
+        "colorImages":  [
+                            {
+                                "color":  "Black",
+                                "images":  [
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1595820345963-ff4fcce94b88?w=600\u0026h=800\u0026fit=crop"
+                                               },
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1585487034706-cfee45eb0bbb?w=600\u0026h=800\u0026fit=crop"
+                                               }
+                                           ]
+                            },
+                            {
+                                "color":  "Beige",
+                                "images":  [
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1585487034706-cfee45eb0bbb?w=600\u0026h=800\u0026fit=crop"
+                                               },
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1511379938547-c1f69b13d835?w=600\u0026h=800\u0026fit=crop"
+                                               }
+                                           ]
+                            },
+                            {
+                                "color":  "Olive",
+                                "images":  [
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1511379938547-c1f69b13d835?w=600\u0026h=800\u0026fit=crop"
+                                               },
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1595695249323-465335193d55?w=600\u0026h=800\u0026fit=crop"
+                                               }
+                                           ]
+                            }
+                        ],
+        "salePrice":  101.99
+    },
+    {
+        "id":  14,
+        "name":  "Hijab Magnets Set",
+        "category":  "accessories",
+        "price":  19.99,
+        "image":  "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=600\u0026h=800\u0026fit=crop",
+        "description":  "Magnetic hijab pins in various designs. No poking, comfortable all day.",
+        "sizes":  [
+                      "One Size"
+                  ],
+        "colors":  [
+                       "Metal",
+                       "Gold",
+                       "Rose Gold"
+                   ],
+        "stock":  120,
+        "featured":  false,
+        "rating":  4.7,
+        "sale":  true,
+        "new":  false,
+        "colorImages":  [
+                            {
+                                "color":  "Metal",
+                                "images":  [
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=600\u0026h=800\u0026fit=crop"
+                                               },
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=600\u0026h=800\u0026fit=crop"
+                                               }
+                                           ]
+                            },
+                            {
+                                "color":  "Gold",
+                                "images":  [
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=600\u0026h=800\u0026fit=crop"
+                                               },
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=600\u0026h=800\u0026fit=crop"
+                                               }
+                                           ]
+                            },
+                            {
+                                "color":  "Rose Gold",
+                                "images":  [
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=600\u0026h=800\u0026fit=crop"
+                                               },
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=600\u0026h=800\u0026fit=crop"
+                                               }
+                                           ]
+                            }
+                        ],
+        "salePrice":  16.99
+    },
+    {
+        "id":  15,
+        "name":  "Undercap Collection",
+        "category":  "accessories",
+        "price":  12.99,
+        "image":  "https://images.unsplash.com/photo-1513294712202-7bfe73eade94?w=600\u0026h=800\u0026fit=crop",
+        "description":  "Comfortable undercaps for under your hijab. Multiple colors available.",
+        "sizes":  [
+                      "One Size"
+                  ],
+        "colors":  [
+                       "Black",
+                       "Navy",
+                       "Beige",
+                       "White"
+                   ],
+        "stock":  150,
+        "featured":  false,
+        "rating":  4.6,
+        "sale":  true,
+        "new":  false,
+        "colorImages":  [
+                            {
+                                "color":  "Black",
+                                "images":  [
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1513294712202-7bfe73eade94?w=600\u0026h=800\u0026fit=crop"
+                                               },
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1513294712202-7bfe73eade94?w=600\u0026h=800\u0026fit=crop"
+                                               }
+                                           ]
+                            },
+                            {
+                                "color":  "Navy",
+                                "images":  [
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1513294712202-7bfe73eade94?w=600\u0026h=800\u0026fit=crop"
+                                               },
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1513294712202-7bfe73eade94?w=600\u0026h=800\u0026fit=crop"
+                                               }
+                                           ]
+                            },
+                            {
+                                "color":  "Beige",
+                                "images":  [
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1513294712202-7bfe73eade94?w=600\u0026h=800\u0026fit=crop"
+                                               },
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1513294712202-7bfe73eade94?w=600\u0026h=800\u0026fit=crop"
+                                               }
+                                           ]
+                            },
+                            {
+                                "color":  "White",
+                                "images":  [
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1513294712202-7bfe73eade94?w=600\u0026h=800\u0026fit=crop"
+                                               },
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1513294712202-7bfe73eade94?w=600\u0026h=800\u0026fit=crop"
+                                               }
+                                           ]
+                            }
+                        ],
+        "salePrice":  11.04
+    },
+    {
+        "id":  16,
+        "name":  "Prayer Set Bundle",
+        "category":  "abayas",
+        "price":  89.99,
+        "image":  "https://images.unsplash.com/photo-1585959375944-23a08fbb8176?w=600\u0026h=800\u0026fit=crop",
+        "description":  "Complete prayer set with matching abaya and hijab. Perfect for daily prayers.",
+        "sizes":  [
+                      "S",
+                      "M",
+                      "L",
+                      "XL"
+                  ],
+        "colors":  [
+                       "Black",
+                       "Grey",
+                       "Brown"
+                   ],
+        "stock":  55,
+        "featured":  true,
+        "rating":  4.8,
+        "sale":  true,
+        "new":  true,
+        "colorImages":  [
+                            {
+                                "color":  "Black",
+                                "images":  [
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1585959375944-23a08fbb8176?w=600\u0026h=800\u0026fit=crop"
+                                               },
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600\u0026h=800\u0026fit=crop"
+                                               }
+                                           ]
+                            },
+                            {
+                                "color":  "Grey",
+                                "images":  [
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600\u0026h=800\u0026fit=crop"
+                                               },
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1546812399-5d0d3052b938?w=600\u0026h=800\u0026fit=crop"
+                                               }
+                                           ]
+                            },
+                            {
+                                "color":  "Brown",
+                                "images":  [
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1546812399-5d0d3052b938?w=600\u0026h=800\u0026fit=crop"
+                                               },
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1595777179583-95e059d581b8?w=600\u0026h=800\u0026fit=crop"
+                                               }
+                                           ]
+                            }
+                        ],
+        "salePrice":  76.49
+    },
+    {
+        "id":  17,
+        "name":  "Gift Set Bundle",
+        "category":  "accessories",
+        "price":  59.99,
+        "image":  "https://images.unsplash.com/photo-1548219657-2c4ee9180ea3?w=600\u0026h=800\u0026fit=crop",
+        "description":  "Beautiful gift set with hijabs, pins, and accessories. Perfect for gifting.",
+        "sizes":  [
+                      "One Size"
+                  ],
+        "colors":  [
+                       "Assorted"
+                   ],
+        "stock":  35,
+        "featured":  true,
+        "rating":  4.9,
+        "sale":  true,
+        "new":  true,
+        "colorImages":  [
+                            {
+                                "color":  "Assorted",
+                                "images":  [
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1548219657-2c4ee9180ea3?w=600\u0026h=800\u0026fit=crop"
+                                               },
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1598566174857-9f3199eb3f69?w=600\u0026h=800\u0026fit=crop"
+                                               }
+                                           ]
+                            }
+                        ],
+        "salePrice":  50.99
+    },
+    {
+        "id":  18,
+        "name":  "Travel Kit Essential",
+        "category":  "accessories",
+        "price":  45.99,
+        "image":  "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600\u0026h=800\u0026fit=crop",
+        "description":  "Compact travel kit with hijabs, bag, and accessories. Perfect for trips.",
+        "sizes":  [
+                      "One Size"
+                  ],
+        "colors":  [
+                       "Black",
+                       "Navy"
+                   ],
+        "stock":  40,
+        "featured":  true,
+        "rating":  4.7,
+        "sale":  true,
+        "new":  true,
+        "colorImages":  [
+                            {
+                                "color":  "Black",
+                                "images":  [
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600\u0026h=800\u0026fit=crop"
+                                               },
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=600\u0026h=800\u0026fit=crop"
+                                               }
+                                           ]
+                            },
+                            {
+                                "color":  "Navy",
+                                "images":  [
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=600\u0026h=800\u0026fit=crop"
+                                               },
+                                               {
+                                                   "url":  "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600\u0026h=800\u0026fit=crop"
+                                               }
+                                           ]
+                            }
+                        ],
+        "salePrice":  39.09
+    }
+]

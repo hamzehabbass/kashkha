@@ -1,0 +1,906 @@
+[
+  {
+    "id": 1,
+    "name": "Classic Silk Hijab - Black",
+    "category": "hijabs",
+    "description": "Premium silk hijab with smooth texture and elegant drape. Perfect for any occasion.",
+    "sizes": ["One Size"],
+    "colors": [
+      {
+        "name": "Black",
+        "images": [
+          "https://images.unsplash.com/photo-1583010652914-d3ce3de1dad1?w=500",
+          "https://images.unsplash.com/photo-1610830540158-6a0353d4d0e7?w=500"
+        ]
+      }
+    ],
+    "stores": [
+      {
+        "name": "Lebanon",
+        "currency": "USD",
+        "price": 24.99,
+        "salePrice": 18.99,
+        "available": true,
+        "stock": 50
+      },
+      {
+        "name": "Ghana",
+        "currency": "GHS",
+        "price": 310.00,
+        "salePrice": 235.00,
+        "available": true,
+        "stock": 30
+      }
+    ],
+    "featured": true,
+    "new": false,
+    "sale": true,
+    "imageSettings": {
+      "homeCard": 0,
+      "productPage": [0, 1]
+    },
+    "rating": 4.8
+  },
+  {
+    "id": 2,
+    "name": "Chiffon Hijab Set - Pastel Collection",
+    "category": "hijabs",
+    "description": "Soft chiffon hijab set with 3 beautiful pastel colors. Lightweight and breathable.",
+    "sizes": ["One Size"],
+    "colors": [
+      {
+        "name": "Pink",
+        "images": [
+          "https://images.unsplash.com/photo-1591369822096-ffd140ec948f?w=500",
+          "https://images.unsplash.com/photo-1610830540158-6a0353d4d0e7?w=500"
+        ]
+      },
+      {
+        "name": "Blue",
+        "images": [
+          "https://images.unsplash.com/photo-1583010652914-d3ce3de1dad1?w=500"
+        ]
+      }
+    ],
+    "stores": [
+      {
+        "name": "Lebanon",
+        "currency": "USD",
+        "price": 29.99,
+        "salePrice": null,
+        "available": true,
+        "stock": 40
+      },
+      {
+        "name": "Ghana",
+        "currency": "GHS",
+        "price": 375.00,
+        "salePrice": null,
+        "available": true,
+        "stock": 25
+      }
+    ],
+    "featured": true,
+    "new": true,
+    "sale": false,
+    "imageSettings": {
+      "homeCard": 0,
+      "productPage": [0, 1]
+    },
+    "rating": 4.6
+  },
+  {
+    "id": 3,
+    "name": "Jersey Hijab - Everyday Comfort",
+    "category": "hijabs",
+    "description": "Comfortable jersey hijab perfect for daily wear. Stretchy and easy to style.",
+    "sizes": ["One Size"],
+    "colors": [
+      {
+        "name": "Navy",
+        "images": [
+          "https://images.unsplash.com/photo-1609155214797-3d06e2b0b589?w=500",
+          "https://images.unsplash.com/photo-1591369822096-ffd140ec948f?w=500"
+        ]
+      },
+      {
+        "name": "Grey",
+        "images": [
+          "https://images.unsplash.com/photo-1583010652914-d3ce3de1dad1?w=500"
+        ]
+      }
+    ],
+    "stores": [
+      {
+        "name": "Lebanon",
+        "currency": "USD",
+        "price": 19.99,
+        "salePrice": 14.99,
+        "available": true,
+        "stock": 60
+      },
+      {
+        "name": "Ghana",
+        "currency": "GHS",
+        "price": 250.00,
+        "salePrice": 185.00,
+        "available": true,
+        "stock": 45
+      }
+    ],
+    "featured": false,
+    "new": false,
+    "sale": true,
+    "imageSettings": {
+      "homeCard": 0,
+      "productPage": [0, 1]
+    },
+    "rating": 4.7
+  },
+  {
+    "id": 4,
+    "name": "Premium Cotton Hijab",
+    "category": "hijabs",
+    "description": "100% cotton hijab with superior breathability. Ideal for hot weather.",
+    "sizes": ["One Size"],
+    "colors": [
+      {
+        "name": "White",
+        "images": [
+          "https://images.unsplash.com/photo-1610830540158-6a0353d4d0e7?w=500"
+        ]
+      },
+      {
+        "name": "Beige",
+        "images": [
+          "https://images.unsplash.com/photo-1591369822096-ffd140ec948f?w=500"
+        ]
+      }
+    ],
+    "stores": [
+      {
+        "name": "Lebanon",
+        "currency": "USD",
+        "price": 22.99,
+        "salePrice": 17.99,
+        "available": true,
+        "stock": 35
+      },
+      {
+        "name": "Ghana",
+        "currency": "GHS",
+        "price": 285.00,
+        "salePrice": 223.00,
+        "available": true,
+        "stock": 20
+      }
+    ],
+    "featured": false,
+    "new": false,
+    "sale": true,
+    "imageSettings": {
+      "homeCard": 0,
+      "productPage": [0]
+    },
+    "rating": 4.5
+  },
+  {
+    "id": 5,
+    "name": "Luxury Satin Hijab",
+    "category": "hijabs",
+    "description": "Elegant satin finish hijab with beautiful sheen. Perfect for special occasions.",
+    "sizes": ["One Size"],
+    "colors": [
+      {
+        "name": "Emerald",
+        "images": [
+          "https://images.unsplash.com/photo-1583010652914-d3ce3de1dad1?w=500",
+          "https://images.unsplash.com/photo-1609155214797-3d06e2b0b589?w=500"
+        ]
+      }
+    ],
+    "stores": [
+      {
+        "name": "Lebanon",
+        "currency": "USD",
+        "price": 32.99,
+        "salePrice": null,
+        "available": true,
+        "stock": 25
+      },
+      {
+        "name": "Ghana",
+        "currency": "GHS",
+        "price": 410.00,
+        "salePrice": null,
+        "available": false,
+        "stock": 0
+      }
+    ],
+    "featured": true,
+    "new": true,
+    "sale": false,
+    "imageSettings": {
+      "homeCard": 0,
+      "productPage": [0, 1]
+    },
+    "rating": 4.9
+  },
+  {
+    "id": 6,
+    "name": "Classic Black Abaya",
+    "category": "abayas",
+    "description": "Timeless black abaya with elegant cut and comfortable fit. Essential wardrobe piece.",
+    "sizes": ["S", "M", "L", "XL"],
+    "colors": [
+      {
+        "name": "Black",
+        "images": [
+          "https://images.unsplash.com/photo-1591369822096-ffd140ec948f?w=500",
+          "https://images.unsplash.com/photo-1583010652914-d3ce3de1dad1?w=500",
+          "https://images.unsplash.com/photo-1610830540158-6a0353d4d0e7?w=500"
+        ]
+      }
+    ],
+    "stores": [
+      {
+        "name": "Lebanon",
+        "currency": "USD",
+        "price": 89.99,
+        "salePrice": 69.99,
+        "available": true,
+        "stock": 40
+      },
+      {
+        "name": "Ghana",
+        "currency": "GHS",
+        "price": 1120.00,
+        "salePrice": 870.00,
+        "available": true,
+        "stock": 30
+      }
+    ],
+    "featured": true,
+    "new": false,
+    "sale": true,
+    "imageSettings": {
+      "homeCard": 0,
+      "productPage": [0, 1, 2]
+    },
+    "rating": 4.8
+  },
+  {
+    "id": 7,
+    "name": "Embroidered Abaya - Navy",
+    "category": "abayas",
+    "description": "Beautiful navy abaya with delicate embroidery details. Sophisticated and modest.",
+    "sizes": ["S", "M", "L", "XL"],
+    "colors": [
+      {
+        "name": "Navy",
+        "images": [
+          "https://images.unsplash.com/photo-1609155214797-3d06e2b0b589?w=500",
+          "https://images.unsplash.com/photo-1591369822096-ffd140ec948f?w=500"
+        ]
+      }
+    ],
+    "stores": [
+      {
+        "name": "Lebanon",
+        "currency": "USD",
+        "price": 119.99,
+        "salePrice": 95.99,
+        "available": true,
+        "stock": 20
+      },
+      {
+        "name": "Ghana",
+        "currency": "GHS",
+        "price": 1495.00,
+        "salePrice": 1195.00,
+        "available": true,
+        "stock": 15
+      }
+    ],
+    "featured": false,
+    "new": false,
+    "sale": true,
+    "imageSettings": {
+      "homeCard": 0,
+      "productPage": [0, 1]
+    },
+    "rating": 4.7
+  },
+  {
+    "id": 8,
+    "name": "Kimono Style Abaya",
+    "category": "abayas",
+    "description": "Modern kimono-inspired abaya with open front design. Stylish and comfortable.",
+    "sizes": ["S", "M", "L", "XL"],
+    "colors": [
+      {
+        "name": "Grey",
+        "images": [
+          "https://images.unsplash.com/photo-1583010652914-d3ce3de1dad1?w=500"
+        ]
+      },
+      {
+        "name": "Beige",
+        "images": [
+          "https://images.unsplash.com/photo-1591369822096-ffd140ec948f?w=500"
+        ]
+      }
+    ],
+    "stores": [
+      {
+        "name": "Lebanon",
+        "currency": "USD",
+        "price": 94.99,
+        "salePrice": null,
+        "available": true,
+        "stock": 30
+      },
+      {
+        "name": "Ghana",
+        "currency": "GHS",
+        "price": 1180.00,
+        "salePrice": null,
+        "available": true,
+        "stock": 18
+      }
+    ],
+    "featured": false,
+    "new": true,
+    "sale": false,
+    "imageSettings": {
+      "homeCard": 0,
+      "productPage": [0]
+    },
+    "rating": 4.6
+  },
+  {
+    "id": 9,
+    "name": "Butterfly Abaya - Elegant Flow",
+    "category": "abayas",
+    "description": "Flowing butterfly abaya with graceful sleeves. Perfect for special occasions.",
+    "sizes": ["S", "M", "L", "XL", "XXL"],
+    "colors": [
+      {
+        "name": "Burgundy",
+        "images": [
+          "https://images.unsplash.com/photo-1609155214797-3d06e2b0b589?w=500",
+          "https://images.unsplash.com/photo-1583010652914-d3ce3de1dad1?w=500"
+        ]
+      }
+    ],
+    "stores": [
+      {
+        "name": "Lebanon",
+        "currency": "USD",
+        "price": 129.99,
+        "salePrice": 99.99,
+        "available": true,
+        "stock": 15
+      },
+      {
+        "name": "Ghana",
+        "currency": "GHS",
+        "price": 1620.00,
+        "salePrice": 1245.00,
+        "available": true,
+        "stock": 10
+      }
+    ],
+    "featured": true,
+    "new": true,
+    "sale": true,
+    "imageSettings": {
+      "homeCard": 0,
+      "productPage": [0, 1]
+    },
+    "rating": 4.9
+  },
+  {
+    "id": 10,
+    "name": "Desert Rose Abaya",
+    "category": "abayas",
+    "description": "Soft rose-colored abaya with subtle details. Feminine and modest.",
+    "sizes": ["S", "M", "L", "XL"],
+    "colors": [
+      {
+        "name": "Rose",
+        "images": [
+          "https://images.unsplash.com/photo-1591369822096-ffd140ec948f?w=500"
+        ]
+      }
+    ],
+    "stores": [
+      {
+        "name": "Lebanon",
+        "currency": "USD",
+        "price": 99.99,
+        "salePrice": 79.99,
+        "available": true,
+        "stock": 25
+      },
+      {
+        "name": "Ghana",
+        "currency": "GHS",
+        "price": 1245.00,
+        "salePrice": 995.00,
+        "available": true,
+        "stock": 20
+      }
+    ],
+    "featured": false,
+    "new": false,
+    "sale": true,
+    "imageSettings": {
+      "homeCard": 0,
+      "productPage": [0]
+    },
+    "rating": 4.5
+  },
+  {
+    "id": 11,
+    "name": "Crystal Brooch Set",
+    "category": "accessories",
+    "description": "Elegant crystal brooch set of 3. Perfect for securing hijabs with style.",
+    "sizes": ["One Size"],
+    "colors": [
+      {
+        "name": "Silver",
+        "images": [
+          "https://images.unsplash.com/photo-1610830540158-6a0353d4d0e7?w=500"
+        ]
+      },
+      {
+        "name": "Gold",
+        "images": [
+          "https://images.unsplash.com/photo-1583010652914-d3ce3de1dad1?w=500"
+        ]
+      }
+    ],
+    "stores": [
+      {
+        "name": "Lebanon",
+        "currency": "USD",
+        "price": 15.99,
+        "salePrice": 11.99,
+        "available": true,
+        "stock": 80
+      },
+      {
+        "name": "Ghana",
+        "currency": "GHS",
+        "price": 199.00,
+        "salePrice": 149.00,
+        "available": true,
+        "stock": 60
+      }
+    ],
+    "featured": false,
+    "new": false,
+    "sale": true,
+    "imageSettings": {
+      "homeCard": 0,
+      "productPage": [0]
+    },
+    "rating": 4.7
+  },
+  {
+    "id": 12,
+    "name": "Magnetic Hijab Pins",
+    "category": "accessories",
+    "description": "Innovative magnetic hijab pins. No needle required, safe and secure.",
+    "sizes": ["One Size"],
+    "colors": [
+      {
+        "name": "Black",
+        "images": [
+          "https://images.unsplash.com/photo-1591369822096-ffd140ec948f?w=500"
+        ]
+      }
+    ],
+    "stores": [
+      {
+        "name": "Lebanon",
+        "currency": "USD",
+        "price": 12.99,
+        "salePrice": null,
+        "available": true,
+        "stock": 100
+      },
+      {
+        "name": "Ghana",
+        "currency": "GHS",
+        "price": 162.00,
+        "salePrice": null,
+        "available": true,
+        "stock": 75
+      }
+    ],
+    "featured": false,
+    "new": true,
+    "sale": false,
+    "imageSettings": {
+      "homeCard": 0,
+      "productPage": [0]
+    },
+    "rating": 4.8
+  },
+  {
+    "id": 13,
+    "name": "Under Hijab Cap",
+    "category": "accessories",
+    "description": "Comfortable under-cap for hijabs. Keeps hair in place all day.",
+    "sizes": ["One Size"],
+    "colors": [
+      {
+        "name": "Beige",
+        "images": [
+          "https://images.unsplash.com/photo-1583010652914-d3ce3de1dad1?w=500"
+        ]
+      },
+      {
+        "name": "Black",
+        "images": [
+          "https://images.unsplash.com/photo-1609155214797-3d06e2b0b589?w=500"
+        ]
+      }
+    ],
+    "stores": [
+      {
+        "name": "Lebanon",
+        "currency": "USD",
+        "price": 8.99,
+        "salePrice": null,
+        "available": true,
+        "stock": 120
+      },
+      {
+        "name": "Ghana",
+        "currency": "GHS",
+        "price": 112.00,
+        "salePrice": null,
+        "available": true,
+        "stock": 90
+      }
+    ],
+    "featured": false,
+    "new": false,
+    "sale": false,
+    "imageSettings": {
+      "homeCard": 0,
+      "productPage": [0]
+    },
+    "rating": 4.6
+  },
+  {
+    "id": 14,
+    "name": "Premium Prayer Mat",
+    "category": "accessories",
+    "description": "Soft velvet prayer mat with carrying case. Portable and elegant.",
+    "sizes": ["One Size"],
+    "colors": [
+      {
+        "name": "Green",
+        "images": [
+          "https://images.unsplash.com/photo-1610830540158-6a0353d4d0e7?w=500",
+          "https://images.unsplash.com/photo-1591369822096-ffd140ec948f?w=500"
+        ]
+      },
+      {
+        "name": "Blue",
+        "images": [
+          "https://images.unsplash.com/photo-1609155214797-3d06e2b0b589?w=500"
+        ]
+      }
+    ],
+    "stores": [
+      {
+        "name": "Lebanon",
+        "currency": "USD",
+        "price": 34.99,
+        "salePrice": null,
+        "available": true,
+        "stock": 45
+      },
+      {
+        "name": "Ghana",
+        "currency": "GHS",
+        "price": 435.00,
+        "salePrice": null,
+        "available": true,
+        "stock": 30
+      }
+    ],
+    "featured": true,
+    "new": true,
+    "sale": false,
+    "imageSettings": {
+      "homeCard": 0,
+      "productPage": [0, 1]
+    },
+    "rating": 4.9
+  },
+  {
+    "id": 15,
+    "name": "Tassel Hijab - Limited Edition",
+    "category": "hijabs",
+    "description": "Unique hijab with decorative tassels. Limited edition design.",
+    "sizes": ["One Size"],
+    "colors": [
+      {
+        "name": "Mustard",
+        "images": [
+          "https://images.unsplash.com/photo-1583010652914-d3ce3de1dad1?w=500",
+          "https://images.unsplash.com/photo-1591369822096-ffd140ec948f?w=500"
+        ]
+      }
+    ],
+    "stores": [
+      {
+        "name": "Lebanon",
+        "currency": "USD",
+        "price": 27.99,
+        "salePrice": null,
+        "available": true,
+        "stock": 15
+      },
+      {
+        "name": "Ghana",
+        "currency": "GHS",
+        "price": 348.00,
+        "salePrice": null,
+        "available": false,
+        "stock": 0
+      }
+    ],
+    "featured": false,
+    "new": true,
+    "sale": false,
+    "imageSettings": {
+      "homeCard": 0,
+      "productPage": [0, 1]
+    },
+    "rating": 4.7
+  },
+  {
+    "id": 16,
+    "name": "Sport Abaya - Active Wear",
+    "category": "abayas",
+    "description": "Breathable sport abaya for active lifestyle. Moisture-wicking fabric.",
+    "sizes": ["S", "M", "L", "XL"],
+    "colors": [
+      {
+        "name": "Black",
+        "images": [
+          "https://images.unsplash.com/photo-1609155214797-3d06e2b0b589?w=500"
+        ]
+      },
+      {
+        "name": "Navy",
+        "images": [
+          "https://images.unsplash.com/photo-1583010652914-d3ce3de1dad1?w=500"
+        ]
+      }
+    ],
+    "stores": [
+      {
+        "name": "Lebanon",
+        "currency": "USD",
+        "price": 74.99,
+        "salePrice": null,
+        "available": true,
+        "stock": 35
+      },
+      {
+        "name": "Ghana",
+        "currency": "GHS",
+        "price": 935.00,
+        "salePrice": null,
+        "available": true,
+        "stock": 25
+      }
+    ],
+    "featured": false,
+    "new": true,
+    "sale": false,
+    "imageSettings": {
+      "homeCard": 0,
+      "productPage": [0]
+    },
+    "rating": 4.8
+  },
+  {
+    "id": 17,
+    "name": "Instant Hijab - Quick Wear",
+    "category": "hijabs",
+    "description": "Pull-on instant hijab. Ready to wear in seconds, no pins needed.",
+    "sizes": ["One Size"],
+    "colors": [
+      {
+        "name": "Black",
+        "images": [
+          "https://images.unsplash.com/photo-1591369822096-ffd140ec948f?w=500"
+        ]
+      },
+      {
+        "name": "Grey",
+        "images": [
+          "https://images.unsplash.com/photo-1583010652914-d3ce3de1dad1?w=500"
+        ]
+      }
+    ],
+    "stores": [
+      {
+        "name": "Lebanon",
+        "currency": "USD",
+        "price": 18.99,
+        "salePrice": 14.99,
+        "available": true,
+        "stock": 55
+      },
+      {
+        "name": "Ghana",
+        "currency": "GHS",
+        "price": 236.00,
+        "salePrice": 186.00,
+        "available": true,
+        "stock": 40
+      }
+    ],
+    "featured": false,
+    "new": false,
+    "sale": true,
+    "imageSettings": {
+      "homeCard": 0,
+      "productPage": [0]
+    },
+    "rating": 4.5
+  },
+  {
+    "id": 18,
+    "name": "Lace Trim Abaya",
+    "category": "abayas",
+    "description": "Elegant abaya with delicate lace trim details. Perfect for weddings.",
+    "sizes": ["S", "M", "L", "XL", "XXL"],
+    "colors": [
+      {
+        "name": "Black",
+        "images": [
+          "https://images.unsplash.com/photo-1610830540158-6a0353d4d0e7?w=500",
+          "https://images.unsplash.com/photo-1609155214797-3d06e2b0b589?w=500"
+        ]
+      },
+      {
+        "name": "Champagne",
+        "images": [
+          "https://images.unsplash.com/photo-1591369822096-ffd140ec948f?w=500"
+        ]
+      }
+    ],
+    "stores": [
+      {
+        "name": "Lebanon",
+        "currency": "USD",
+        "price": 139.99,
+        "salePrice": null,
+        "available": true,
+        "stock": 12
+      },
+      {
+        "name": "Ghana",
+        "currency": "GHS",
+        "price": 1745.00,
+        "salePrice": null,
+        "available": true,
+        "stock": 8
+      }
+    ],
+    "featured": true,
+    "new": true,
+    "sale": false,
+    "imageSettings": {
+      "homeCard": 0,
+      "productPage": [0, 1]
+    },
+    "rating": 4.9
+  },
+  {
+    "id": 19,
+    "name": "Rhinestone Hijab Pins",
+    "category": "accessories",
+    "description": "Sparkling rhinestone hijab pins set. Add glamour to any outfit.",
+    "sizes": ["One Size"],
+    "colors": [
+      {
+        "name": "Silver",
+        "images": [
+          "https://images.unsplash.com/photo-1583010652914-d3ce3de1dad1?w=500"
+        ]
+      },
+      {
+        "name": "Rose Gold",
+        "images": [
+          "https://images.unsplash.com/photo-1591369822096-ffd140ec948f?w=500"
+        ]
+      }
+    ],
+    "stores": [
+      {
+        "name": "Lebanon",
+        "currency": "USD",
+        "price": 19.99,
+        "salePrice": null,
+        "available": true,
+        "stock": 65
+      },
+      {
+        "name": "Ghana",
+        "currency": "GHS",
+        "price": 249.00,
+        "salePrice": null,
+        "available": true,
+        "stock": 50
+      }
+    ],
+    "featured": false,
+    "new": false,
+    "sale": false,
+    "imageSettings": {
+      "homeCard": 0,
+      "productPage": [0]
+    },
+    "rating": 4.6
+  },
+  {
+    "id": 20,
+    "name": "Travel Abaya - Wrinkle Free",
+    "category": "abayas",
+    "description": "Wrinkle-resistant travel abaya. Perfect for trips and easy packing.",
+    "sizes": ["S", "M", "L", "XL"],
+    "colors": [
+      {
+        "name": "Black",
+        "images": [
+          "https://images.unsplash.com/photo-1609155214797-3d06e2b0b589?w=500",
+          "https://images.unsplash.com/photo-1583010652914-d3ce3de1dad1?w=500"
+        ]
+      },
+      {
+        "name": "Charcoal",
+        "images": [
+          "https://images.unsplash.com/photo-1610830540158-6a0353d4d0e7?w=500"
+        ]
+      }
+    ],
+    "stores": [
+      {
+        "name": "Lebanon",
+        "currency": "USD",
+        "price": 84.99,
+        "salePrice": null,
+        "available": true,
+        "stock": 28
+      },
+      {
+        "name": "Ghana",
+        "currency": "GHS",
+        "price": 1060.00,
+        "salePrice": null,
+        "available": true,
+        "stock": 22
+      }
+    ],
+    "featured": false,
+    "new": true,
+    "sale": false,
+    "imageSettings": {
+      "homeCard": 0,
+      "productPage": [0, 1]
+    },
+    "rating": 4.7
+  }
+]
