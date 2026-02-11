@@ -1,0 +1,50 @@
+[
+  {
+    "id": 1,
+    "title": "New Collection 2026",
+    "content": "<h3>Discover Our New Collection</h3><p>Explore the latest trends in modest fashion with elegant designs and premium fabrics.</p>",
+    "location": "home",
+    "type": "banner",
+    "status": "active",
+    "startDate": "2026-02-01",
+    "endDate": "2026-04-30",
+    "link": "products.html?filter=new",
+    "image": "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=1200&h=400&fit=crop"
+  },
+  {
+    "id": 2,
+    "title": "Spring Sale - Up to 40% Off",
+    "content": "<h3>Spring Sale Event</h3><p>Limited time offer! Save up to 40% on selected items. Shop now while stocks last!</p>",
+    "location": "products",
+    "type": "banner",
+    "status": "active",
+    "startDate": "2026-02-01",
+    "endDate": "2026-03-15",
+    "link": "products.html?filter=sale",
+    "image": "https://images.unsplash.com/photo-1607083206869-4c7672e72a8a?w=1200&h=400&fit=crop"
+  },
+  {
+    "id": 3,
+    "title": "Premium Hijab Collection",
+    "content": "<h3>Discover Premium Hijabs</h3><p>Luxurious fabrics, elegant designs. Shop our exclusive hijab collection now.</p>",
+    "location": "home",
+    "type": "banner",
+    "status": "active",
+    "startDate": "2026-02-01",
+    "endDate": "2026-12-31",
+    "link": "products.html?category=chiffon-hijabs",
+    "image": "https://images.unsplash.com/photo-1583292650898-7d22cd27ca6f?w=1200&h=400&fit=crop"
+  },
+  {
+    "id": 4,
+    "title": "Free Shipping",
+    "content": "<h3>Free Shipping on Orders Over GH₵200</h3><p>Shop now and enjoy free delivery to your doorstep in Accra!</p>",
+    "location": "products",
+    "type": "notification",
+    "status": "active",
+    "startDate": "2026-02-01",
+    "endDate": "2026-12-31",
+    "link": "",
+    "image": ""
+  }
+]
