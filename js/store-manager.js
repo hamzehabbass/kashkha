@@ -203,21 +203,8 @@ class StoreManager {
 
     // Initialize default products on first load
     initializeDefaultProducts() {
-        const existingProducts = localStorage.getItem('kashkhaProducts');
-        if (!existingProducts || JSON.parse(existingProducts).length === 0) {
-            // Load default products
-            fetch('./data/default-products.json')
-                .then(response => response.json())
-                .then(products => {
-                    localStorage.setItem('kashkhaProducts', JSON.stringify(products));
-                    console.log('Default products loaded successfully');
-                    // Reload the page to show products
-                    window.location.reload();
-                })
-                .catch(error => {
-                    console.error('Error loading default products:', error);
-                });
-        }
+        // Products are managed only through admin panel
+        // No auto-seeding
     }
 }
 

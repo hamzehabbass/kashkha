@@ -1,0 +1,27 @@
+{
+  "name": "KASHKHA - Hijabs, Abayas & Accessories",
+  "short_name": "KASHKHA",
+  "description": "Premium collection of Hijabs, Abayas, and modest fashion accessories",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#D4A574",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "images/logo.jpeg",
+      "sizes": "192x192",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "images/logo.jpeg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["shopping", "lifestyle"],
+  "screenshots": [],
+  "prefer_related_applications": false
+}

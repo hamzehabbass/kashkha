@@ -1,29 +1,21 @@
 // =====================
 // KASHKHA - Firebase Configuration
 // =====================
-// Firebase has been disabled for localhost development
-// Uncomment the code below when you want to enable Firebase
 
-/*
-// Firebase configuration - Replace with your Firebase project credentials
 const firebaseConfig = {
-    apiKey: "YOUR_API_KEY",
-    authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-    projectId: "YOUR_PROJECT_ID",
-    storageBucket: "YOUR_PROJECT_ID.appspot.com",
-    messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
-    appId: "YOUR_APP_ID"
+    apiKey: "AIzaSyDcUK-KvHQY5rBbixsqxT3Wps_3nnKdRO4",
+    authDomain: "kashiwa-d0a8c.firebaseapp.com",
+    projectId: "kashiwa-d0a8c",
+    storageBucket: "kashiwa-d0a8c.firebasestorage.app",
+    messagingSenderId: "705797691033",
+    appId: "1:705797691033:web:1b966abbb4231c18058a08",
+    measurementId: "G-JZVKWFNDDP"
 };
 
-// Initialize Firebase
 firebase.initializeApp(firebaseConfig);
 
-// Initialize Firestore
-const db = firebase.firestore();
-
-// Collections references
-const productsRef = db.collection('products');
-const adsRef = db.collection('ads');
-const ordersRef = db.collection('orders');
-const settingsRef = db.collection('settings');
-*/
+window.kashkhaFirebase = {
+    auth: firebase.auth(),
+    db: firebase.firestore(),
+    storage: firebase.storage()
+};

@@ -4,7 +4,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#D4A574">
+    <meta name="description" content="KASHKHA - Premium Hijabs, Abayas & Accessories. Shop elegant modest fashion.">
     <title>KASHKHA - Hijabs, Abayas & Accessories</title>
+    <link rel="manifest" href="manifest.json">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/responsive.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -127,9 +130,13 @@
                 <a href="javascript:void(0)" class="nav-icon" onclick="openSearchModal()">
                     <i class="fas fa-search"></i>
                 </a>
-                <a href="admin/index.html" class="nav-icon">
-                    <i class="fas fa-user"></i>
+                <a href="admin/index.html" class="nav-icon admin-link" aria-label="Admin Panel">
+                    <i class="fas fa-user-shield"></i>
                 </a>
+                <button class="nav-icon auth-button" id="authButton" type="button" aria-label="Account">
+                    <i class="fas fa-user"></i>
+                    <span class="auth-label">Sign in</span>
+                </button>
                 <a href="javascript:void(0)" class="nav-icon" onclick="openWishlistModal()">
                     <i class="fas fa-heart"></i>
                 </a>
@@ -395,6 +402,21 @@
         </div>
     </footer>
 
+    <!-- Search Modal -->
+    <div class="modal" id="searchModal">
+        <div class="modal-content search-modal">
+            <button class="close-btn">&times;</button>
+            <h2>Search Products</h2>
+            <div class="search-input-wrapper">
+                <input type="text" id="searchInput" placeholder="Search for products..." autocomplete="off">
+                <i class="fas fa-search"></i>
+            </div>
+            <div id="searchResults" class="search-results">
+                <p class="search-hint">Start typing to search products...</p>
+            </div>
+        </div>
+    </div>
+
     <!-- Cart Modal -->
     <div class="modal" id="cartModal">
         <div class="modal-content">
@@ -404,7 +426,43 @@
             <div class="cart-summary">
                 <p>Total: <strong id="cartTotal">₵0.00</strong></p>
             </div>
-            <button class="btn btn-primary btn-block">Checkout</button>
+            <button class="btn btn-primary btn-block" id="checkoutBtn">Checkout</button>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div class="modal" id="checkoutModal">
+        <div class="modal-content">
+            <button class="close-btn">&times;</button>
+            <h2>Checkout</h2>
+            <form id="checkoutForm">
+                <div class="form-group">
+                    <label for="customerName">Full Name *</label>
+                    <input type="text" id="customerName" required>
+                </div>
+                <div class="form-group">
+                    <label for="customerEmail">Email *</label>
+                    <input type="email" id="customerEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="customerPhone">Phone Number *</label>
+                    <input type="tel" id="customerPhone" required>
+                </div>
+                <div class="form-group">
+                    <label for="customerAddress">Delivery Address *</label>
+                    <textarea id="customerAddress" rows="3" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="customerNotes">Additional Notes</label>
+                    <textarea id="customerNotes" rows="2"></textarea>
+                </div>
+                <div class="cart-summary">
+                    <h3>Order Summary</h3>
+                    <div id="checkoutSummary"></div>
+                    <p style="font-size: 1.2rem; margin-top: 15px;">Total: <strong id="checkoutTotal">₵0.00</strong></p>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Place Order</button>
+            </form>
         </div>
     </div>
 
@@ -412,43 +470,144 @@
     <div class="modal" id="productModal">
         <div class="modal-content product-modal">
             <button class="close-btn">&times;</button>
-            <div class="modal-grid">
-                <div class="modal-image">
-                    <img id="modalProductImage" src="" alt="Product">
+            <div class="modal-product-grid">
+                <!-- Left: Images -->
+                <div class="modal-product-images">
+                    <div class="modal-main-image">
+                        <img id="modalMainImage" src="" alt="Product">
+                        <button class="modal-image-nav modal-prev" id="modalPrevImage">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <button class="modal-image-nav modal-next" id="modalNextImage">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                    <div class="modal-image-thumbnails" id="modalThumbnails"></div>
                 </div>
-                <div class="modal-info">
-                    <h2 id="modalProductName"></h2>
-                    <p class="product-price" id="modalProductPrice"></p>
-                    <div class="product-rating">
-                        <span id="modalProductRating"></span>
-                    </div>
-                    <p id="modalProductDescription"></p>
-
-                    <div class="form-group">
-                        <label>Size:</label>
-                        <select id="modalProductSize">
-                            <option>Select Size</option>
-                        </select>
-                    </div>
-
-                    <div class="form-group">
-                        <label>Color:</label>
-                        <select id="modalProductColor">
-                            <option>Select Color</option>
-                        </select>
+                
+                <!-- Right: Product Info -->
+                <div class="modal-product-info">
+                    <div class="modal-product-header">
+                        <div class="modal-product-category" id="modalProductCategory"></div>
+                        <h1 id="modalProductName"></h1>
+                        <div class="modal-product-price">
+                            <span class="modal-current-price" id="modalProductPrice"></span>
+                            <span class="modal-original-price" id="modalOriginalPrice" style="display:none;"></span>
+                            <span class="modal-sale-badge" id="modalSaleBadge" style="display:none;">SALE</span>
+                        </div>
+                        <div class="modal-product-rating" id="modalProductRating">
+                            <span class="stars">★★★★★</span>
+                            <span class="rating-text">5.0</span>
+                        </div>
                     </div>
 
-                    <div class="form-group">
-                        <label>Quantity:</label>
-                        <input type="number" id="modalProductQuantity" min="1" value="1">
+                    <div class="modal-product-options">
+                        <!-- Color Selection -->
+                        <div class="modal-option-group">
+                            <label class="modal-option-label">Color: <span id="selectedColorName">Black</span></label>
+                            <div class="modal-color-swatches" id="modalColorSwatches"></div>
+                        </div>
+
+                        <!-- Size Selection -->
+                        <div class="modal-option-group">
+                            <label class="modal-option-label">Size:</label>
+                            <div class="modal-size-buttons" id="modalSizeButtons"></div>
+                        </div>
+
+                        <!-- Quantity -->
+                        <div class="modal-option-group">
+                            <label class="modal-option-label">Quantity:</label>
+                            <div class="modal-quantity-selector">
+                                <button class="quantity-btn" id="decreaseQty">-</button>
+                                <input type="number" id="modalProductQuantity" value="1" min="1" readonly>
+                                <button class="quantity-btn" id="increaseQty">+</button>
+                            </div>
+                            <div class="modal-stock-info" id="modalStockInfo"></div>
+                        </div>
                     </div>
 
-                    <button class="btn btn-primary btn-block" id="addToCartBtn">Add to Cart</button>
+                    <div class="modal-product-actions">
+                        <button class="btn btn-primary btn-large" id="addToCartBtn">
+                            <i class="fas fa-shopping-bag"></i> Add to Cart
+                        </button>
+                        <button class="btn btn-secondary btn-icon" id="addToWishlistBtn">
+                            <i class="far fa-heart"></i>
+                        </button>
+                    </div>
+
+                    <!-- Expandable Sections -->
+                    <div class="modal-product-details">
+                        <div class="modal-detail-section active" data-section="description">
+                            <button class="modal-detail-header">
+                                <span>Description</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </button>
+                            <div class="modal-detail-content">
+                                <p id="modalProductDescription"></p>
+                            </div>
+                        </div>
+
+                        <div class="modal-detail-section" data-section="delivery">
+                            <button class="modal-detail-header">
+                                <span>Delivery</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </button>
+                            <div class="modal-detail-content">
+                                <p>Free shipping on orders over ₵500<br>Standard delivery: 3-5 business days<br>Express delivery available</p>
+                            </div>
+                        </div>
+
+                        <div class="modal-detail-section" data-section="care">
+                            <button class="modal-detail-header">
+                                <span>Fabric & Care</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </button>
+                            <div class="modal-detail-content" id="modalFabricCare">
+                                <p>Hand wash or gentle machine wash<br>Do not bleach<br>Iron on low heat</p>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
 
+    <!-- Auth Modal -->
+    <div class="modal" id="authModal">
+        <div class="modal-content auth-modal">
+            <button class="close-btn" id="authCloseBtn">&times;</button>
+            <h2 id="authModalTitle">Sign in</h2>
+            <form id="authForm">
+                <div class="form-group" id="authNameGroup" style="display:none;">
+                    <label for="authName">Name</label>
+                    <input type="text" id="authName" placeholder="Your name">
+                </div>
+                <div class="form-group">
+                    <label for="authEmail">Email</label>
+                    <input type="email" id="authEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="authPassword">Password</label>
+                    <input type="password" id="authPassword" required>
+                </div>
+                <button class="btn btn-primary btn-block" type="submit" id="authSubmit">Sign in</button>
+            </form>
+            <p class="auth-switch">
+                <span id="authSwitchText">No account?</span>
+                <button type="button" class="link-button" id="authToggle">Create one</button>
+            </p>
+            <button class="btn btn-secondary btn-block" type="button" id="authLogout" style="display:none;">Sign out</button>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-storage-compat.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script src="js/firebase-config.js"></script>
+    <script src="js/firebase-service.js"></script>
+    <script src="js/auth.js"></script>
     <!-- Translation Script -->
     <script src="js/translate.js"></script>
     <script src="js/store-manager.js"></script>

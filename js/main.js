@@ -5,7 +5,31 @@
 // Cart data stored in localStorage
 class ShoppingCart {
     constructor() {
-        this.items = JSON.parse(localStorage.getItem('kashkhaCart')) || [];
+        this.storageKey = 'kashkhaCart';
+        this.items = [];
+        this.loadFromLocal();
+        this.syncFromRemote();
+    }
+
+    loadFromLocal() {
+        const stored = localStorage.getItem(this.storageKey);
+        this.items = stored ? JSON.parse(stored) : [];
+    }
+
+    async syncFromRemote() {
+        if (!window.firebaseService) return;
+        const user = window.firebaseService.getCurrentUser();
+        if (!user) return;
+        try {
+            const remoteItems = await window.firebaseService.loadCart();
+            if (Array.isArray(remoteItems)) {
+                this.items = remoteItems;
+                this.saveLocalOnly();
+                this.updateCount();
+            }
+        } catch (error) {
+            console.error('Failed to load cart from Firebase:', error);
+        }
     }
 
     add(product, quantity, size, color, options = {}) {
@@ -58,7 +82,16 @@ class ShoppingCart {
     }
 
     save() {
-        localStorage.setItem('kashkhaCart', JSON.stringify(this.items));
+        this.saveLocalOnly();
+        if (window.firebaseService && window.firebaseService.getCurrentUser()) {
+            window.firebaseService.saveCart(this.items).catch(error => {
+                console.error('Failed to save cart to Firebase:', error);
+            });
+        }
+    }
+
+    saveLocalOnly() {
+        localStorage.setItem(this.storageKey, JSON.stringify(this.items));
     }
 
     updateCount() {
@@ -120,9 +153,13 @@ class ShoppingCart {
 // Initialize cart
 let cart = new ShoppingCart();
 
-// Products and ads will be loaded from localStorage
-let productsDatabase = [];
-let adsDatabase = [];
+// Products and ads will be loaded from Firestore - make them global
+window.productsDatabase = [];
+window.adsDatabase = [];
+
+// Shorthand references
+let productsDatabase = window.productsDatabase;
+let adsDatabase = window.adsDatabase;
 
 function formatPrice(value) {
     const price = Number(value || 0);
@@ -144,7 +181,7 @@ function getStoreSalePrice(product, storeName) {
     return null;
 }
 
-function getStoreSaleInfo(product, storeName) {
+function getStoreSaleInfo(product, storeName, basePriceOverride = null) {
     const store = (product.stores || []).find(s => s.name === storeName);
     if (!store) {
         return { enabled: false, percent: 0, salePrice: null };
@@ -152,14 +189,40 @@ function getStoreSaleInfo(product, storeName) {
     const percent = Number(store.salePercent || 0);
     const enabled = !!(store.saleEnabled || percent > 0 || store.salePrice);
     let salePrice = Number.isFinite(Number(store.salePrice)) ? Number(store.salePrice) : null;
-    if (!salePrice && enabled && store.price && percent > 0) {
-        salePrice = Number((store.price * (1 - percent / 100)).toFixed(2));
+    const basePrice = Number.isFinite(Number(basePriceOverride)) ? Number(basePriceOverride) : Number(store.price || 0);
+    if (!salePrice && enabled && basePrice && percent > 0) {
+        salePrice = Number((basePrice * (1 - percent / 100)).toFixed(2));
     }
     return { enabled, percent, salePrice };
 }
 
+function buildPriceOverrideKey(color, size) {
+    const safeColor = color || 'Default';
+    const safeSize = size || '';
+    return `${safeColor}__${safeSize}`;
+}
+
+function getVariantOverridePrice(product, storeName, color, size) {
+    const overrides = product.priceOverrides || {};
+    const key = buildPriceOverrideKey(color, size);
+    const entry = overrides[key];
+    if (!entry || entry[storeName] === undefined || entry[storeName] === null) {
+        return null;
+    }
+    const value = Number(entry[storeName]);
+    return Number.isFinite(value) ? value : null;
+}
+
+function getVariantPrice(product, storeName, color, size) {
+    const override = getVariantOverridePrice(product, storeName, color, size);
+    if (override !== null) return override;
+    return getStorePrice(product, storeName);
+}
+
 function normalizeProduct(product) {
     const normalized = { ...product };
+    const parsedId = Number(normalized.id);
+    const resolvedId = Number.isFinite(parsedId) && parsedId !== 0 ? parsedId : normalized.id;
     normalized.category = mapCategory(normalized.category, normalized.name);
     const stores = Array.isArray(normalized.stores) && normalized.stores.length > 0
         ? normalized.stores
@@ -196,17 +259,21 @@ function normalizeProduct(product) {
 
     return {
         ...normalized,
+        id: resolvedId,
         stores,
         colorImages,
         colors,
         image: primaryImage,
         sizes: Array.isArray(normalized.sizes) ? normalized.sizes : [],
         stock: Number(normalized.stock || 0),
+        priceOverrides: normalized.priceOverrides || {},
         description: normalized.description || '',
         featured: !!normalized.featured,
         new: !!normalized.new
     };
 }
+
+window.normalizeProduct = normalizeProduct;
 
 function mapCategory(category, name) {
     const normalizedCategory = (category || '').toLowerCase();
@@ -239,17 +306,23 @@ function getColorsFromGroups(groups, fallbackColors) {
     return Array.isArray(fallbackColors) ? fallbackColors : [];
 }
 
-function getProductDisplayPrice(product) {
+function getProductDisplayPrice(product, options = {}) {
     const store = window.storeManager ? storeManager.getCurrentStore() : { name: 'Ghana' };
-    const basePrice = getStorePrice(product, store.name);
-    const saleInfo = getStoreSaleInfo(product, store.name);
+    const color = options.color || null;
+    const size = options.size || null;
+    const basePrice = getVariantPrice(product, store.name, color, size);
+    const saleInfo = getStoreSaleInfo(product, store.name, basePrice);
+    const onSale = saleInfo.enabled && !!saleInfo.salePrice;
+    const finalPrice = onSale ? saleInfo.salePrice : basePrice;
     return {
-        price: saleInfo.enabled && saleInfo.salePrice ? saleInfo.salePrice : basePrice,
+        price: finalPrice,
         basePrice,
         salePrice: saleInfo.salePrice,
         percent: saleInfo.percent,
         saleEnabled: saleInfo.enabled,
-        storeName: store.name
+        storeName: store.name,
+        onSale,
+        originalPrice: basePrice
     };
 }
 
@@ -282,35 +355,26 @@ function getCardImages(product, color) {
     return images.length > 0 ? images : group.images || [];
 }
 
-// Load products from localStorage first, then products.json
-function loadProductsFromLocalStorage() {
+// Load products from Firestore only (admin dashboard manages products)
+async function loadProductsFromFirestore() {
     try {
-        const storedProducts = localStorage.getItem('kashkhaProducts');
-        if (storedProducts) {
-            productsDatabase = JSON.parse(storedProducts).map(product => normalizeProduct(product));
-            console.log('Loaded', productsDatabase.length, 'products from localStorage');
+        if (window.firebaseService) {
+            const products = await window.firebaseService.getProducts();
+            window.productsDatabase = (products || []).map(product => normalizeProduct(product));
+            productsDatabase = window.productsDatabase;
+            console.log('Loaded', productsDatabase.length, 'products from Firestore');
             refreshProductSections();
             return;
         }
 
-        fetch('data/products.json')
-            .then(response => response.json())
-            .then(jsonProducts => {
-                productsDatabase = (jsonProducts || []).map(product => normalizeProduct(product));
-                console.log('Loaded', productsDatabase.length, 'products from products.json');
-                refreshProductSections();
-            })
-            .catch(error => {
-                console.error('Error loading products.json:', error);
-                // Fallback to sample data
-                productsDatabase = getSampleProducts().map(product => normalizeProduct(product));
-                console.log('Loaded', productsDatabase.length, 'sample products');
-                refreshProductSections();
-            });
+        console.log('Firebase not available - no products loaded');
+        window.productsDatabase = [];
+        productsDatabase = window.productsDatabase;
+        refreshProductSections();
     } catch (error) {
         console.error('Error loading products:', error);
-        productsDatabase = getSampleProducts().map(product => normalizeProduct(product));
-        console.log('Loaded', productsDatabase.length, 'sample products');
+        window.productsDatabase = [];
+        productsDatabase = window.productsDatabase;
         refreshProductSections();
     }
 }
@@ -323,29 +387,32 @@ function refreshProductSections() {
     loadSaleProducts();
 }
 
-// Load ads from localStorage
-function loadAdsFromLocalStorage() {
+// Load ads from Firestore only (admin dashboard manages ads)
+async function loadAdsFromFirestore() {
     try {
-        const storedAds = localStorage.getItem('kashkhaAds');
-        if (storedAds) {
-            adsDatabase = JSON.parse(storedAds);
+        if (window.firebaseService) {
+            window.adsDatabase = await window.firebaseService.getAds();
+            adsDatabase = window.adsDatabase;
+            console.log('Loaded', adsDatabase.length, 'ads from Firestore');
         } else {
-            adsDatabase = getSampleAds();
-            // Save sample ads to localStorage
-            localStorage.setItem('kashkhaAds', JSON.stringify(adsDatabase));
+            console.log('Firebase not available - no ads loaded');
+            window.adsDatabase = [];
+            adsDatabase = window.adsDatabase;
         }
         loadAds();
-        
-        // Refresh ad swiper if it exists
+
         if (window.adSwiper) {
             window.adSwiper.refresh();
         }
     } catch (error) {
-        console.error('Error loading ads from localStorage:', error);
-        // Fallback to sample data
-        adsDatabase = getSampleAds();
+        console.error('Error loading ads:', error);
+        window.adsDatabase = [];
+        adsDatabase = window.adsDatabase;
     }
 }
+
+window.productsLoaded = window.productsLoaded || loadProductsFromFirestore();
+window.adsLoaded = window.adsLoaded || loadAdsFromFirestore();
 
 // Sample products fallback
 function getSampleProducts() {
@@ -641,26 +708,38 @@ function renderCategorySection(containerId, filterFn) {
     initProductCards(container);
 }
 
-// Load sample reviews with expanded data
-function loadReviews() {
+// Load reviews from Firestore or fallback to sample data
+async function loadReviews() {
     const container = document.getElementById('reviewsContainer');
     const countElement = document.getElementById('reviewCount');
     if (!container) return;
 
-    const reviews = [
-        { name: 'Sara', product: 'Chiffon Hijab - Iron', rating: 5, text: 'Stunning! The fabric the colors it\'s all amazing I looooooove all the items' },
-        { name: 'Nada basil', product: 'Chiffon Hijab - Navy', rating: 5, text: 'Simply perfect Please do more shades Love it more than old shiffon It fits under the clothes perfectly' },
-        { name: 'Aya kadhim', product: 'Linen Belted Dress - Olive', rating: 5, text: 'I love it The best quality I love wearing this outfit' },
-        { name: 'Amara Johnson', product: 'Elegant Floral Maxi Dress', rating: 5, text: 'Absolutely gorgeous! The quality is exceptional and shipping was super fast' },
-        { name: 'Zainab Hassan', product: 'Premium Silk Chiffon Hijab', rating: 5, text: 'Perfect fit and amazing fabric. Highly recommend this store!' },
-        { name: 'Leila Mohamed', product: 'Casual Linen Shirt Dress', rating: 5, text: 'Love the comfort and style. This is my third purchase!' },
-        { name: 'Fatima Ali', product: 'Bohemian Summer Top', rating: 5, text: 'Such beautiful embroidery work. Worth every penny!' },
-        { name: 'Hana Smith', product: 'Matching Hijab & Abaya Set', rating: 5, text: 'The colors are vibrant and the quality is premium' },
-        { name: 'Mariam Khan', product: 'Pashmina Shawl Hijab', rating: 5, text: 'Soft and elegant. Perfect for any occasion' },
-        { name: 'Yasmin Ibrahim', product: 'Summer Silk Blouse', rating: 5, text: 'Runs true to size and the fabric is divine' },
-        { name: 'Dana Mitchell', product: 'Wide-Leg Linen Pants', rating: 5, text: 'Breathable and comfortable. Exactly what I was looking for' },
-        { name: 'Sophia Williams', product: 'Striped Cotton Top', rating: 5, text: 'Great quality for the price. Will be ordering again' }
-    ];
+    let reviews = [];
+
+    if (window.firebaseService) {
+        try {
+            reviews = await window.firebaseService.getReviews();
+        } catch (error) {
+            console.error('Failed to load reviews:', error);
+        }
+    }
+
+    if (!reviews || reviews.length === 0) {
+        reviews = [
+            { name: 'Sara', product: 'Chiffon Hijab - Iron', rating: 5, text: 'Stunning! The fabric the colors it\'s all amazing I looooooove all the items' },
+            { name: 'Nada basil', product: 'Chiffon Hijab - Navy', rating: 5, text: 'Simply perfect Please do more shades Love it more than old shiffon It fits under the clothes perfectly' },
+            { name: 'Aya kadhim', product: 'Linen Belted Dress - Olive', rating: 5, text: 'I love it The best quality I love wearing this outfit' },
+            { name: 'Amara Johnson', product: 'Elegant Floral Maxi Dress', rating: 5, text: 'Absolutely gorgeous! The quality is exceptional and shipping was super fast' },
+            { name: 'Zainab Hassan', product: 'Premium Silk Chiffon Hijab', rating: 5, text: 'Perfect fit and amazing fabric. Highly recommend this store!' },
+            { name: 'Leila Mohamed', product: 'Casual Linen Shirt Dress', rating: 5, text: 'Love the comfort and style. This is my third purchase!' },
+            { name: 'Fatima Ali', product: 'Bohemian Summer Top', rating: 5, text: 'Such beautiful embroidery work. Worth every penny!' },
+            { name: 'Hana Smith', product: 'Matching Hijab & Abaya Set', rating: 5, text: 'The colors are vibrant and the quality is premium' },
+            { name: 'Mariam Khan', product: 'Pashmina Shawl Hijab', rating: 5, text: 'Soft and elegant. Perfect for any occasion' },
+            { name: 'Yasmin Ibrahim', product: 'Summer Silk Blouse', rating: 5, text: 'Runs true to size and the fabric is divine' },
+            { name: 'Dana Mitchell', product: 'Wide-Leg Linen Pants', rating: 5, text: 'Breathable and comfortable. Exactly what I was looking for' },
+            { name: 'Sophia Williams', product: 'Striped Cotton Top', rating: 5, text: 'Great quality for the price. Will be ordering again' }
+        ];
+    }
 
     // Render reviews as cards without images
     container.innerHTML = reviews.map(review => `
@@ -865,13 +944,16 @@ function startAutoScroll(containerId, interval = 5000) {
 }
 
 // Update cart count on page load
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', async function() {
     console.log('Page loaded, initializing...');
-    
-    // Load data from localStorage
-    loadProductsFromLocalStorage();
-    loadAdsFromLocalStorage();
-    
+
+    wishlist.loadFromLocal();
+    window.productsLoaded = window.productsLoaded || loadProductsFromFirestore();
+    window.adsLoaded = window.adsLoaded || loadAdsFromFirestore();
+
+    await window.productsLoaded;
+    await window.adsLoaded;
+
     console.log('Data loaded. Products:', productsDatabase.length);
     cart.updateCount();
     wishlist.updateUI();
@@ -881,12 +963,17 @@ document.addEventListener('DOMContentLoaded', function() {
     initializeFAQ();
     initializeNewsletterForm();
     initializeContactForm();
-    loadReviews();
+    await loadReviews();
 
     window.addEventListener('storeChanged', () => {
         loadNewInProducts();
         loadSaleProducts();
         loadFeaturedProducts();
+    });
+
+    window.addEventListener('authChanged', () => {
+        cart.syncFromRemote();
+        wishlist.syncFromRemote();
     });
 });
 
@@ -1068,6 +1155,7 @@ function initializeModals() {
         if (closeBtn) {
             closeBtn.addEventListener('click', () => {
                 modal.classList.remove('active');
+                modal.style.display = 'none';
             });
         }
     });
@@ -1077,8 +1165,21 @@ function initializeModals() {
         modals.forEach(modal => {
             if (e.target === modal) {
                 modal.classList.remove('active');
+                modal.style.display = 'none';
             }
         });
+    });
+
+    // Close modal with ESC key
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            modals.forEach(modal => {
+                if (modal.classList.contains('active') || modal.style.display === 'block') {
+                    modal.classList.remove('active');
+                    modal.style.display = 'none';
+                }
+            });
+        }
     });
 
     // Cart link
@@ -1093,6 +1194,21 @@ function initializeModals() {
             }
         });
     }
+
+    // Checkout button
+    const checkoutBtn = document.getElementById('checkoutBtn');
+    if (checkoutBtn) {
+        checkoutBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            openCheckoutModal();
+        });
+    }
+
+    // Checkout form
+    const checkoutForm = document.getElementById('checkoutForm');
+    if (checkoutForm) {
+        checkoutForm.addEventListener('submit', submitOrder);
+    }
 }
 
 // Cart Modal Function
@@ -1104,10 +1220,201 @@ function openCartModal() {
     }
 }
 
+// Checkout Functions
+function openCheckoutModal() {
+    const cartItems = cart.items;
+    if (cartItems.length === 0) {
+        alert('Your cart is empty!');
+        return;
+    }
+
+    const cartModal = document.getElementById('cartModal');
+    const checkoutModal = document.getElementById('checkoutModal');
+    const checkoutSummary = document.getElementById('checkoutSummary');
+    const checkoutTotal = document.getElementById('checkoutTotal');
+
+    if (!checkoutModal) return;
+
+    // Close cart modal
+    if (cartModal) cartModal.style.display = 'none';
+
+    // Display order summary
+    checkoutSummary.innerHTML = cartItems.map(item => `
+        <div style="display: flex; justify-content: space-between; margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1px solid #eee;">
+            <div>
+                <strong>${item.name}</strong><br>
+                <small>Size: ${item.size} | Color: ${item.color}</small><br>
+                <small>${item.quantity} × ${formatPrice(item.price)}</small>
+            </div>
+            <div style="text-align: right;">
+                <strong>${formatPrice(item.total)}</strong>
+            </div>
+        </div>
+    `).join('');
+    
+    checkoutTotal.textContent = formatPrice(cart.getTotal());
+    checkoutModal.style.display = 'block';
+}
+
+async function submitOrder(event) {
+    event.preventDefault();
+
+    const customerName = document.getElementById('customerName').value;
+    const customerEmail = document.getElementById('customerEmail').value;
+    const customerPhone = document.getElementById('customerPhone').value;
+    const customerAddress = document.getElementById('customerAddress').value;
+    const customerNotes = document.getElementById('customerNotes').value;
+
+    const orderData = {
+        customer: {
+            name: customerName,
+            email: customerEmail,
+            phone: customerPhone,
+            address: customerAddress,
+            notes: customerNotes
+        },
+        items: cart.items,
+        total: cart.getTotal(),
+        orderDate: new Date().toLocaleString(),
+        store: window.storeManager ? window.storeManager.getCurrentStoreName() : 'Unknown'
+    };
+
+    try {
+        // First get admin email from settings
+        const settings = await window.firebaseService.getSettings();
+        const adminEmail = settings.storeEmail || 'admin@kashkha.com';
+
+        // Initialize EmailJS (you'll need to replace these with your actual IDs from emailjs.com)
+        emailjs.init('YOUR_PUBLIC_KEY'); // Get this from emailjs.com
+
+        // Prepare email content
+        const itemsList = orderData.items.map(item => 
+            `${item.name} - ${item.color} (Size: ${item.size}) x ${item.quantity} = ${formatPrice(item.total)}`
+        ).join('\n');
+
+        const templateParams = {
+            to_email: adminEmail,
+            from_name: customerName,
+            from_email: customerEmail,
+            phone: customerPhone,
+            address: customerAddress,
+            notes: customerNotes || 'No additional notes',
+            order_items: itemsList,
+            total: formatPrice(orderData.total),
+            order_date: orderData.orderDate,
+            store: orderData.store
+        };
+
+        // Send email (you'll need to create a template on emailjs.com and get the template ID)
+        await emailjs.send('YOUR_SERVICE_ID', 'YOUR_TEMPLATE_ID', templateParams);
+
+        // Save order to Firebase
+        if (window.firebaseService) {
+            await window.firebaseService.saveOrder(orderData);
+        }
+
+        // Clear cart
+        cart.clear();
+
+        // Show success message
+        alert('Order placed successfully! You will receive a confirmation email shortly.');
+
+        // Close checkout modal
+        const checkoutModal = document.getElementById('checkoutModal');
+        if (checkoutModal) checkoutModal.style.display = 'none';
+
+        // Reset form
+        document.getElementById('checkoutForm').reset();
+
+    } catch (error) {
+        console.error('Order submission failed:', error);
+        alert('Failed to submit order. Please try again or contact support.');
+    }
+}
+
 // Search Modal Function
 function openSearchModal() {
-    alert('Search functionality coming soon!');
-    // TODO: Implement search modal
+    const modal = document.getElementById('searchModal');
+    const searchInput = document.getElementById('searchInput');
+    const searchResults = document.getElementById('searchResults');
+    
+    if (modal) {
+        modal.style.display = 'block';
+        setTimeout(() => {
+            if (searchInput) searchInput.focus();
+        }, 100);
+    }
+
+    // Search functionality
+    if (searchInput) {
+        searchInput.oninput = (e) => {
+            const query = e.target.value.trim().toLowerCase();
+            
+            if (!query) {
+                searchResults.innerHTML = '<p class="search-hint">Start typing to search products...</p>';
+                return;
+            }
+
+            const results = productsDatabase.filter(product => {
+                const name = product.name.toLowerCase();
+                const category = (product.category || '').toLowerCase();
+                const subcategory = (product.subcategory || '').toLowerCase();
+                
+                return name.includes(query) || 
+                       category.includes(query) || 
+                       subcategory.includes(query);
+            });
+
+            if (results.length === 0) {
+                searchResults.innerHTML = '<p class="no-results">No products found matching "' + e.target.value + '"</p>';
+                return;
+            }
+
+            searchResults.innerHTML = '<div class="search-results-grid"></div>';
+            const grid = searchResults.querySelector('.search-results-grid');
+            
+            results.slice(0, 12).forEach(product => {
+                const pricing = getProductDisplayPrice(product);
+                const card = document.createElement('div');
+                card.className = 'search-result-item';
+                card.onclick = () => {
+                    modal.style.display = 'none';
+                    searchInput.value = '';
+                    openProductModal(product.id);
+                };
+
+                let priceHTML = '';
+                if (pricing.onSale) {
+                    priceHTML = `
+                        <div class="product-price">
+                            <span class="sale-price">₵${pricing.price.toFixed(2)}</span>
+                            <span class="original-price">₵${pricing.originalPrice.toFixed(2)}</span>
+                        </div>
+                    `;
+                } else {
+                    priceHTML = `<div class="product-price">₵${pricing.price.toFixed(2)}</div>`;
+                }
+
+                card.innerHTML = `
+                    <div class="search-result-image">
+                        <img src="${product.image}" alt="${product.name}">
+                    </div>
+                    <div class="search-result-info">
+                        <h4>${product.name}</h4>
+                        ${priceHTML}
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+
+            if (results.length > 12) {
+                const more = document.createElement('p');
+                more.className = 'search-more';
+                more.textContent = `Showing 12 of ${results.length} results`;
+                searchResults.appendChild(more);
+            }
+        };
+    }
 }
 
 // =====================
@@ -1116,14 +1423,45 @@ function openSearchModal() {
 
 const wishlist = {
     storageKey: 'kashkha_wishlist',
+    items: [],
+
+    loadFromLocal() {
+        const stored = localStorage.getItem(this.storageKey);
+        this.items = stored ? JSON.parse(stored) : [];
+    },
+
+    async syncFromRemote() {
+        if (!window.firebaseService) return;
+        const user = window.firebaseService.getCurrentUser();
+        if (!user) return;
+        try {
+            const remoteItems = await window.firebaseService.loadWishlist();
+            if (Array.isArray(remoteItems)) {
+                this.items = remoteItems;
+                this.saveLocalOnly();
+                this.updateUI();
+            }
+        } catch (error) {
+            console.error('Failed to load wishlist from Firebase:', error);
+        }
+    },
     
     get() {
-        const stored = localStorage.getItem(this.storageKey);
-        return stored ? JSON.parse(stored) : [];
+        return this.items;
     },
     
     save(items) {
-        localStorage.setItem(this.storageKey, JSON.stringify(items));
+        this.items = items;
+        this.saveLocalOnly();
+        if (window.firebaseService && window.firebaseService.getCurrentUser()) {
+            window.firebaseService.saveWishlist(this.items).catch(error => {
+                console.error('Failed to save wishlist to Firebase:', error);
+            });
+        }
+    },
+
+    saveLocalOnly() {
+        localStorage.setItem(this.storageKey, JSON.stringify(this.items));
     },
     
     add(productId) {
@@ -1161,7 +1499,13 @@ const wishlist = {
     },
     
     clear() {
+        this.items = [];
         localStorage.removeItem(this.storageKey);
+        if (window.firebaseService && window.firebaseService.getCurrentUser()) {
+            window.firebaseService.saveWishlist([]).catch(error => {
+                console.error('Failed to clear wishlist in Firebase:', error);
+            });
+        }
         this.updateUI();
     },
     
@@ -1415,86 +1759,347 @@ function openProductModal(productId, selectedColor) {
     const modal = document.getElementById('productModal');
     if (!modal) return;
 
-    const pricing = getProductDisplayPrice(product);
     const defaultColor = selectedColor || product.colors?.[0] || 'Default';
-    const modalImageWrapper = modal.querySelector('.product-image');
-    if (modalImageWrapper) {
-        const images = getCardImages(product, defaultColor);
-        modalImageWrapper.innerHTML = `
-            <div class="product-image-swiper" id="modalProductSwiper">
-                ${images.map((img, index) => `
-                    <img class="swiper-image" src="${img.url}" alt="${product.name}" style="display:${index === 0 ? 'block' : 'none'};">
-                `).join('')}
-            </div>
-        `;
-        new ProductImageSwiper(modalImageWrapper.querySelector('.product-image-swiper'));
-    }
-    document.getElementById('modalProductName').textContent = product.name;
-    document.getElementById('modalProductPrice').innerHTML = `${formatPrice(pricing.price)}`;
+    
+    // Current selections
+    let currentColor = defaultColor;
+    let currentSize = null;
+    let currentPricing = getProductDisplayPrice(product, { color: currentColor, size: currentSize });
+    let currentImageIndex = 0;
+    let currentImages = [];
+
+    // Set product name and category
+    const nameEl = document.getElementById('modalProductName');
+    const categoryEl = document.getElementById('modalProductCategory');
+    const descEl = document.getElementById('modalProductDescription');
+    
+    if (nameEl) nameEl.textContent = product.name;
+    if (categoryEl) categoryEl.textContent = product.category || 'KASHKHA';
+    if (descEl) descEl.textContent = product.description || 'Premium quality product from KASHKHA collection.';
+
+    // Set pricing
     const priceElement = document.getElementById('modalProductPrice');
-    if (priceElement && pricing.salePrice && pricing.saleEnabled) {
-        priceElement.innerHTML = `${formatPrice(pricing.price)} <span class="product-original-price">${formatPrice(pricing.basePrice)}</span>`;
-    }
-    document.getElementById('modalProductDescription').textContent = product.description;
+    const originalPriceElement = document.getElementById('modalOriginalPrice');
+    const saleBadge = document.getElementById('modalSaleBadge');
 
-    const sizeSelect = document.getElementById('modalProductSize');
-    if (sizeSelect) {
-        sizeSelect.innerHTML = '<option>Select Size</option>' + 
-            product.sizes.map(s => `<option value="${s}">${s}</option>`).join('');
-    }
+    function updatePricing() {
+        currentPricing = getProductDisplayPrice(product, { color: currentColor, size: currentSize });
+        if (!priceElement) return;
 
-    const colorSelect = document.getElementById('modalProductColor');
-    if (colorSelect) {
-        const colors = product.colors?.length ? product.colors : ['Default'];
-        colorSelect.innerHTML = '<option>Select Color</option>' + 
-            colors.map(c => `<option value="${c}">${c}</option>`).join('');
-        if (selectedColor) {
-            colorSelect.value = selectedColor;
+        if (currentPricing.onSale && currentPricing.salePrice) {
+            priceElement.textContent = formatPrice(currentPricing.price);
+            if (originalPriceElement) {
+                originalPriceElement.textContent = formatPrice(currentPricing.originalPrice);
+                originalPriceElement.style.display = 'inline';
+            }
+            if (saleBadge) {
+                const discount = Math.round(((currentPricing.originalPrice - currentPricing.price) / currentPricing.originalPrice) * 100);
+                saleBadge.textContent = `SAVE ${discount}%`;
+                saleBadge.style.display = 'inline-block';
+            }
+        } else {
+            priceElement.textContent = formatPrice(currentPricing.price);
+            if (originalPriceElement) originalPriceElement.style.display = 'none';
+            if (saleBadge) saleBadge.style.display = 'none';
         }
-        colorSelect.onchange = () => {
-            const newColor = colorSelect.value;
-            if (modalImageWrapper) {
-                const images = getCardImages(product, newColor);
-                modalImageWrapper.innerHTML = `
-                    <div class="product-image-swiper" id="modalProductSwiper">
-                        ${images.map((img, index) => `
-                            <img class="swiper-image" src="${img.url}" alt="${product.name}" style="display:${index === 0 ? 'block' : 'none'};">
-                        `).join('')}
-                    </div>
-                `;
-                new ProductImageSwiper(modalImageWrapper.querySelector('.product-image-swiper'));
+    }
+
+    updatePricing();
+
+    // Update images
+    function updateImages(color) {
+        currentImages = getCardImages(product, color);
+        currentImageIndex = 0;
+        const mainImage = document.getElementById('modalMainImage');
+        if (mainImage && currentImages.length > 0) {
+            mainImage.src = currentImages[0].url;
+        }
+
+        // Update thumbnails
+        const thumbnails = document.getElementById('modalThumbnails');
+        if (thumbnails) {
+            thumbnails.innerHTML = currentImages.map((img, index) => `
+                <div class="modal-thumbnail ${index === 0 ? 'active' : ''}" data-index="${index}">
+                    <img src="${img.url}" alt="${product.name}">
+                </div>
+            `).join('');
+
+            // Thumbnail click events
+            thumbnails.querySelectorAll('.modal-thumbnail').forEach((thumb, index) => {
+                thumb.onclick = () => {
+                    currentImageIndex = index;
+                    if (mainImage) mainImage.src = currentImages[index].url;
+                    thumbnails.querySelectorAll('.modal-thumbnail').forEach(t => t.classList.remove('active'));
+                    thumb.classList.add('active');
+                };
+            });
+        }
+    }
+
+    updateImages(currentColor);
+
+    // Image navigation
+    const prevBtn = document.getElementById('modalPrevImage');
+    const nextBtn = document.getElementById('modalNextImage');
+    const mainImage = document.getElementById('modalMainImage');
+    
+    if (prevBtn) {
+        prevBtn.onclick = () => {
+            if (currentImages.length > 0) {
+                currentImageIndex = (currentImageIndex - 1 + currentImages.length) % currentImages.length;
+                if (mainImage) mainImage.src = currentImages[currentImageIndex].url;
+                const thumbnails = document.querySelectorAll('.modal-thumbnail');
+                thumbnails.forEach(t => t.classList.remove('active'));
+                if (thumbnails[currentImageIndex]) thumbnails[currentImageIndex].classList.add('active');
             }
         };
     }
 
+    if (nextBtn) {
+        nextBtn.onclick = () => {
+            if (currentImages.length > 0) {
+                currentImageIndex = (currentImageIndex + 1) % currentImages.length;
+                if (mainImage) mainImage.src = currentImages[currentImageIndex].url;
+                const thumbnails = document.querySelectorAll('.modal-thumbnail');
+                thumbnails.forEach(t => t.classList.remove('active'));
+                if (thumbnails[currentImageIndex]) thumbnails[currentImageIndex].classList.add('active');
+            }
+        };
+    }
+
+    // Color swatches
+    const colorSwatches = document.getElementById('modalColorSwatches');
+    if (colorSwatches) {
+        const colors = product.colors?.length ? product.colors : ['Default'];
+        colorSwatches.innerHTML = colors.map(color => {
+            const colorHex = getColorHex(color);
+            return `<button class="color-swatch ${color === currentColor ? 'active' : ''}" 
+                    data-color="${color}" 
+                    title="${color}"
+                    style="background-color: ${colorHex}; border: 2px solid ${colorHex === '#FFFFFF' ? '#ddd' : colorHex}">
+                <span class="color-check"><i class="fas fa-check"></i></span>
+            </button>`;
+        }).join('');
+
+        colorSwatches.querySelectorAll('.color-swatch').forEach(swatch => {
+            swatch.onclick = () => {
+                currentColor = swatch.dataset.color;
+                colorSwatches.querySelectorAll('.color-swatch').forEach(s => s.classList.remove('active'));
+                swatch.classList.add('active');
+                const colorNameEl = document.getElementById('selectedColorName');
+                if (colorNameEl) colorNameEl.textContent = currentColor;
+                updateImages(currentColor);
+                renderSizeButtons();
+                updateStock();
+                updatePricing();
+            };
+        });
+    }
+
+    // Size buttons
+    const sizeButtons = document.getElementById('modalSizeButtons');
+    
+    function renderSizeButtons() {
+        if (!sizeButtons) return;
+        const sizes = product.sizes?.length ? product.sizes : ['One Size'];
+        
+        sizeButtons.innerHTML = sizes.map(size => {
+            const stock = getStock(product, size, currentColor);
+            const isOutOfStock = stock === null || stock <= 0;
+            const isActive = size === currentSize ? 'active' : '';
+            const classStr = `size-button ${isActive} ${isOutOfStock ? 'out-of-stock' : ''}`;
+            return `
+                <button class="${classStr}" data-size="${size}" ${isOutOfStock ? 'disabled' : ''}>${size}</button>
+            `;
+        }).join('');
+
+        sizeButtons.querySelectorAll('.size-button:not(.out-of-stock)').forEach(btn => {
+            btn.onclick = () => {
+                currentSize = btn.dataset.size;
+                renderSizeButtons();
+                updateStock();
+                updatePricing();
+            };
+        });
+    }
+    
+    renderSizeButtons();
+    updateStock();
+    updatePricing();
+
+    // Quantity controls
     const quantityInput = document.getElementById('modalProductQuantity');
     if (quantityInput) {
         quantityInput.value = 1;
+
+        const decreaseBtn = document.getElementById('decreaseQty');
+        const increaseBtn = document.getElementById('increaseQty');
+
+        if (decreaseBtn) {
+            decreaseBtn.onclick = () => {
+                const val = parseInt(quantityInput.value);
+                if (val > 1) quantityInput.value = val - 1;
+            };
+        }
+
+        if (increaseBtn) {
+            increaseBtn.onclick = () => {
+                const val = parseInt(quantityInput.value);
+                const maxStock = getStock(product, currentSize, currentColor);
+                if (maxStock === null || val < maxStock) {
+                    quantityInput.value = val + 1;
+                }
+            };
+        }
     }
 
+    // Update stock info
+    function updateStock() {
+        const stockInfo = document.getElementById('modalStockInfo');
+        const addBtn = document.getElementById('addToCartBtn');
+        
+        if (stockInfo) {
+            if (currentSize && currentColor) {
+                const stock = getStock(product, currentSize, currentColor);
+                if (stock !== null) {
+                    if (stock > 10) {
+                        stockInfo.innerHTML = '<span class="stock-available"><i class="fas fa-check-circle"></i> In Stock</span>';
+                    } else if (stock > 0) {
+                        stockInfo.innerHTML = `<span class="stock-low"><i class="fas fa-exclamation-circle"></i> Only ${stock} left</span>`;
+                    } else {
+                        stockInfo.innerHTML = '<span class="stock-out"><i class="fas fa-times-circle"></i> Out of Stock</span>';
+                    }
+                } else {
+                    stockInfo.innerHTML = '<span class="stock-out"><i class="fas fa-times-circle"></i> Not Available</span>';
+                }
+                
+                // Disable add button if out of stock
+                if (addBtn) {
+                    const isOutOfStock = stock === null || stock <= 0;
+                    addBtn.disabled = isOutOfStock;
+                    addBtn.style.opacity = isOutOfStock ? '0.5' : '1';
+                    addBtn.style.cursor = isOutOfStock ? 'not-allowed' : 'pointer';
+                }
+            } else {
+                stockInfo.innerHTML = '<span class="stock-info-hint">Select color and size</span>';
+                if (addBtn) {
+                    addBtn.disabled = true;
+                    addBtn.style.opacity = '0.5';
+                    addBtn.style.cursor = 'not-allowed';
+                }
+            }
+        }
+    }
+
+    // Expandable sections
+    modal.querySelectorAll('.modal-detail-header').forEach(header => {
+        header.onclick = () => {
+            const section = header.closest('.modal-detail-section');
+            if (section) section.classList.toggle('active');
+        };
+    });
+
+    // Add to cart
     const addBtn = document.getElementById('addToCartBtn');
     if (addBtn) {
         addBtn.onclick = () => {
-            const size = sizeSelect?.value;
-            const color = colorSelect?.value;
-            const quantity = parseInt(quantityInput?.value || 1);
-
-            if (!size || size === 'Select Size') {
+            if (!currentSize) {
                 alert('Please select a size');
                 return;
             }
-            if (!color || color === 'Select Color') {
-                alert('Please select a color');
+
+            const stock = getStock(product, currentSize, currentColor);
+            if (stock === null || stock <= 0) {
+                alert('This size and color combination is out of stock');
                 return;
             }
 
-            const image = getCardImages(product, color)[0]?.url || product.image;
-            cart.add(product, quantity, size, color, { price: pricing.price, image });
-            modal.classList.remove('active');
+            const quantity = parseInt(quantityInput?.value || 1);
+            
+            
+            if (stock !== null && quantity > stock) {
+                alert(`Sorry, only ${stock} items available in stock`);
+                return;
+            }
+
+            const image = currentImages[0]?.url || product.image;
+            cart.add(product, quantity, currentSize, currentColor, { price: currentPricing.price, image });
+            modal.style.display = 'none';
         };
     }
 
-    modal.classList.add('active');
+    // Close modal handlers
+    const closeModal = () => {
+        modal.style.display = 'none';
+    };
+
+    // Close button
+    const closeBtn = modal.querySelector('.close-btn');
+    if (closeBtn) {
+        closeBtn.addEventListener('click', closeModal);
+    }
+
+    // Click outside modal content
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) {
+            closeModal();
+        }
+    });
+
+    // ESC key
+    const handleEsc = (e) => {
+        if (e.key === 'Escape' && modal.style.display === 'block') {
+            closeModal();
+        }
+    };
+    document.addEventListener('keydown', handleEsc);
+
+    modal.style.display = 'block';
+}
+
+// Helper function to get color hex code
+function getColorHex(colorName) {
+    const colorMap = {
+        'black': '#000000',
+        'white': '#FFFFFF',
+        'navy': '#000080',
+        'blue': '#0000FF',
+        'red': '#FF0000',
+        'pink': '#FFC0CB',
+        'green': '#008000',
+        'yellow': '#FFFF00',
+        'orange': '#FFA500',
+        'purple': '#800080',
+        'brown': '#8B4513',
+        'gray': '#808080',
+        'grey': '#808080',
+        'beige': '#F5F5DC',
+        'cream': '#FFFDD0',
+        'default': '#E0E0E0'
+    };
+    return colorMap[colorName.toLowerCase()] || '#E0E0E0';
+}
+
+// Helper function to get stock for size/color combination
+function getStock(product, size, color) {
+    if (!product.stock) return null;
+    
+    // Check if stock is defined per color and size
+    if (product.stock[color] && typeof product.stock[color] === 'object') {
+        return product.stock[color][size] !== undefined ? product.stock[color][size] : null;
+    }
+    
+    // Check if stock is defined per size only
+    if (product.stock[size] !== undefined) {
+        return product.stock[size];
+    }
+    
+    // Check if stock is a simple number
+    if (typeof product.stock === 'number') {
+        return product.stock;
+    }
+    
+    return null;
 }
 
 // FAQ functionality
@@ -1539,15 +2144,57 @@ function initializeContactForm() {
     const form = document.getElementById('contactForm');
     
     if (form) {
-        form.addEventListener('submit', (e) => {
+        form.addEventListener('submit', async (e) => {
             e.preventDefault();
-            const formData = new FormData(form);
-            const data = Object.fromEntries(formData);
+            const submitBtn = form.querySelector('button[type="submit"]');
+            const originalText = submitBtn.textContent;
             
-            // Store contact message (in real app, would send to server)
-            console.log('Contact message:', data);
-            alert('Thank you for reaching out! We will get back to you soon.');
-            form.reset();
+            try {
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'Sending...';
+                
+                const formData = new FormData(form);
+                const data = Object.fromEntries(formData);
+                
+                // Get admin email from settings
+                let adminEmail = 'info@kashkha.com'; // default
+                if (window.firebaseService) {
+                    try {
+                        const settings = await window.firebaseService.getSettings();
+                        if (settings && settings.storeEmail) {
+                            adminEmail = settings.storeEmail;
+                        }
+                    } catch (error) {
+                        console.log('Using default email');
+                    }
+                }
+                
+                // Prepare message data
+                const messageData = {
+                    ...data,
+                    recipientEmail: adminEmail,
+                    submittedAt: new Date().toISOString(),
+                    userAgent: navigator.userAgent
+                };
+                
+                // Save to Firestore
+                if (window.firebaseService) {
+                    await window.firebaseService.saveContactMessage(messageData);
+                    console.log('Contact message saved to Firestore and will be sent to:', adminEmail);
+                } else {
+                    console.log('Contact message (Firebase unavailable):', messageData);
+                }
+                
+                alert(`Thank you for reaching out! We will get back to you at ${data.email} soon.`);
+                form.reset();
+                
+            } catch (error) {
+                console.error('Failed to submit contact form:', error);
+                alert('Sorry, there was an error sending your message. Please try again or email us directly.');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = originalText;
+            }
         });
     }
 }

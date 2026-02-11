@@ -111,9 +111,13 @@
                 <a href="javascript:void(0)" class="nav-icon" onclick="openSearchModal()">
                     <i class="fas fa-search"></i>
                 </a>
-                <a href="admin/index.html" class="nav-icon">
-                    <i class="fas fa-user"></i>
+                <a href="admin/index.html" class="nav-icon admin-link" aria-label="Admin Panel">
+                    <i class="fas fa-user-shield"></i>
                 </a>
+                <button class="nav-icon auth-button" id="authButton" type="button" aria-label="Account">
+                    <i class="fas fa-user"></i>
+                    <span class="auth-label">Sign in</span>
+                </button>
                 <a href="javascript:void(0)" class="nav-icon" onclick="openWishlistModal()">
                     <i class="fas fa-heart"></i>
                 </a>
@@ -350,6 +354,49 @@
         </div>
     </div>
 
+    <!-- Auth Modal -->
+    <div class="modal" id="authModal">
+        <div class="modal-content auth-modal">
+            <button class="close-btn" id="authCloseBtn">&times;</button>
+            <h2 id="authModalTitle">Sign in</h2>
+            <form id="authForm">
+                <div class="form-group" id="authNameGroup" style="display:none;">
+                    <label for="authName">Name</label>
+                    <input type="text" id="authName" placeholder="Your name">
+                </div>
+                <div class="form-group">
+                    <label for="authEmail">Email</label>
+                    <input type="email" id="authEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="authPassword">Password</label>
+                    <input type="password" id="authPassword" required>
+                </div>
+                <button class="btn btn-primary btn-block" type="submit" id="authSubmit">Sign in</button>
+            </form>
+            <p class="auth-switch">
+                <span id="authSwitchText">No account?</span>
+                <button type="button" class="link-button" id="authToggle">Create one</button>
+            </p>
+            <button class="btn btn-secondary btn-block" type="button" id="authLogout" style="display:none;">Sign out</button>
+        </div>
+    </div>
+
+    <!-- Search Modal -->
+    <div class="modal" id="searchModal">
+        <div class="modal-content search-modal">
+            <button class="close-btn">&times;</button>
+            <h2>Search Products</h2>
+            <div class="search-input-wrapper">
+                <input type="text" id="searchInput" placeholder="Search for products..." autocomplete="off">
+                <i class="fas fa-search"></i>
+            </div>
+            <div id="searchResults" class="search-results">
+                <p class="search-hint">Start typing to search products...</p>
+            </div>
+        </div>
+    </div>
+
     <!-- Cart Modal -->
     <div class="modal" id="cartModal">
         <div class="modal-content">
@@ -363,6 +410,13 @@
         </div>
     </div>
 
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-storage-compat.js"></script>
+    <script src="js/firebase-config.js"></script>
+    <script src="js/firebase-service.js"></script>
+    <script src="js/auth.js"></script>
     <!-- Translation Script -->
     <script src="js/translate.js"></script>
 

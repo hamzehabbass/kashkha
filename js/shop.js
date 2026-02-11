@@ -25,17 +25,27 @@ class ProductShop {
     }
 
     async getProducts() {
-        // Load products from localStorage or fallback to productsDatabase
         try {
-            const storedProducts = localStorage.getItem('kashkhaProducts');
-            if (storedProducts) {
-                this.allProducts = JSON.parse(storedProducts);
-            } else {
-                this.allProducts = productsDatabase || [];
+            if (window.productsLoaded) {
+                await window.productsLoaded;
             }
+
+            if (window.productsDatabase && window.productsDatabase.length) {
+                this.allProducts = window.productsDatabase;
+                return;
+            }
+
+            if (window.firebaseService) {
+                const products = await window.firebaseService.getProducts();
+                this.allProducts = (products || []).map(p => (window.normalizeProduct ? window.normalizeProduct(p) : p));
+                window.productsDatabase = this.allProducts;
+                return;
+            }
+
+            this.allProducts = window.productsDatabase || [];
         } catch (error) {
             console.error('Error loading products:', error);
-            this.allProducts = productsDatabase || [];
+            this.allProducts = window.productsDatabase || [];
         }
     }
 

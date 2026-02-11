@@ -8,13 +8,11 @@ class AdminDashboard {
         this.ads = [];
         this.reviews = [];
         this.orders = [];
+        this.contacts = [];
         this.colorGroupCounter = 0;
         this.draggedItem = null;
-        this.typeOptionsByCategory = {
-            hijabs: ['Cotton', 'Micro', 'Lulua'],
-            abayas: ['Navy Abaya With Flowers', 'Silk Abaya', 'Silk Flowery', 'Royal Abaya'],
-            accessories: ['Underscarves', 'Magnets']
-        };
+        this.productCategories = [];
+        this.productTypesByCategory = {};
         this.settings = {
             storeName: 'KASHKHA',
             storeLocation: 'Accra, Ghana',
@@ -28,14 +26,58 @@ class AdminDashboard {
     init() {
         // Load data from localStorage
         this.loadFromLocalStorage();
+        this.loadProductTypes();
         this.setupNavigation();
         this.setupModals();
         this.setupForms();
         this.setupFormTabs();
+        this.bindAuthState();
         // loadDashboard is called after products.json loads
     }
 
-    loadFromLocalStorage() {
+    bindAuthState() {
+        const banner = document.getElementById('adminAuthBanner');
+        window.addEventListener('authChanged', (event) => {
+            const role = event.detail?.role || 'guest';
+            if (role !== 'admin') {
+                document.body.classList.add('admin-readonly');
+                if (banner) banner.style.display = 'block';
+            } else {
+                document.body.classList.remove('admin-readonly');
+                if (banner) banner.style.display = 'none';
+            }
+        });
+    }
+
+    async loadFromLocalStorage() {
+        if (window.firebaseService) {
+            try {
+                await window.firebaseService.seedProductsIfEmpty();
+                await window.firebaseService.seedAdsIfEmpty();
+
+                const [products, ads, orders, contacts, settings] = await Promise.all([
+                    window.firebaseService.getProducts(),
+                    window.firebaseService.getAds(),
+                    window.firebaseService.getOrders(),
+                    window.firebaseService.getContactMessages(),
+                    window.firebaseService.getSettings()
+                ]);
+
+                this.products = (products || []).map(product => this.normalizeProduct(product));
+                this.ads = ads || [];
+                this.orders = orders || [];
+                this.contacts = contacts || [];
+                if (settings) {
+                    this.settings = { ...this.settings, ...settings };
+                }
+
+                this.loadDashboard();
+                return;
+            } catch (error) {
+                console.error('Error loading from Firebase:', error);
+            }
+        }
+
         const storedProducts = localStorage.getItem('kashkhaProducts');
         if (storedProducts) {
             this.products = JSON.parse(storedProducts).map(product => this.normalizeProduct(product));
@@ -53,21 +95,60 @@ class AdminDashboard {
                     this.loadDashboard();
                 });
         }
-        
-        // Load ads from localStorage or use sample data
+
         const storedAds = localStorage.getItem('kashkhaAds');
-        this.ads = storedAds ? JSON.parse(storedAds) : adsDatabase;
-        
-        // Load orders from localStorage
+        this.ads = storedAds ? JSON.parse(storedAds) : [];
+
         const storedOrders = localStorage.getItem('kashkhaOrders');
         this.orders = storedOrders ? JSON.parse(storedOrders) : [];
-        
-        // Load settings from localStorage
+
         const storedSettings = localStorage.getItem('kashkhaSettings');
         if (storedSettings) this.settings = JSON.parse(storedSettings);
     }
 
+    async loadProductTypes() {
+        if (window.firebaseService) {
+            try {
+                // Load categories first
+                const categories = await window.firebaseService.getProductCategories();
+                this.productCategories = categories && categories.length > 0 ? categories : ['hijabs', 'abayas', 'accessories'];
+                
+                // Initialize the types object for each category
+                for (const category of this.productCategories) {
+                    const types = await window.firebaseService.getProductTypes(category);
+                    this.productTypesByCategory[category] = types || [];
+                }
+                
+                // Populate the category select
+                this.populateCategorySelect();
+            } catch (error) {
+                console.error('Error loading product types:', error);
+                // Fallback to default categories
+                this.productCategories = ['hijabs', 'abayas', 'accessories'];
+                this.populateCategorySelect();
+            }
+        }
+    }
+
     saveToLocalStorage() {
+        if (window.firebaseService) {
+            window.firebaseService.saveProducts(this.products).catch(error => {
+                console.error('Failed to save products:', error);
+            });
+            window.firebaseService.saveAds(this.ads).catch(error => {
+                console.error('Failed to save ads:', error);
+            });
+            this.orders.forEach(order => {
+                window.firebaseService.saveOrder(order).catch(err => {
+                    console.error('Failed to save order:', err);
+                });
+            });
+            window.firebaseService.saveSettings(this.settings).catch(error => {
+                console.error('Failed to save settings:', error);
+            });
+            return;
+        }
+
         localStorage.setItem('kashkhaProducts', JSON.stringify(this.products));
         localStorage.setItem('kashkhaAds', JSON.stringify(this.ads));
         localStorage.setItem('kashkhaOrders', JSON.stringify(this.orders));
@@ -107,6 +188,7 @@ class AdminDashboard {
                 ads: 'Ads & Banners Management',
                 reviews: 'Customer Reviews Management',
                 orders: 'Orders',
+                contacts: 'Contact Messages',
                 settings: 'Settings'
             };
             if (pageTitle) pageTitle.textContent = titles[pageName] || pageName;
@@ -252,7 +334,87 @@ class AdminDashboard {
         const categorySelect = document.getElementById('productCategory');
         if (categorySelect) {
             categorySelect.addEventListener('change', (e) => {
-                this.updateTypeOptions(e.target.value, '');
+                this.populateTypesList(e.target.value);
+                document.getElementById('productType').value = '';
+            });
+        }
+
+        // Category Add Button Setup
+        const addNewCategoryBtn = document.getElementById('addNewCategoryBtn');
+        if (addNewCategoryBtn) {
+            addNewCategoryBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                const categoryName = prompt('Enter new category name (e.g., Scarves, Belts):');
+                if (categoryName && categoryName.trim()) {
+                    this.addProductCategory(categoryName.trim());
+                }
+            });
+        }
+
+        // Type Input Setup
+        const addNewTypeBtn = document.getElementById('addNewTypeBtn');
+        const productTypeInput = document.getElementById('productType');
+        if (addNewTypeBtn && productTypeInput) {
+            addNewTypeBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                const category = document.getElementById('productCategory').value;
+                const type = productTypeInput.value.trim();
+                
+                if (!category) {
+                    alert('Please select a category first');
+                    return;
+                }
+                
+                if (!type) {
+                    alert('Please enter a type name');
+                    return;
+                }
+                
+                this.addProductType(category, type);
+                productTypeInput.value = '';
+                productTypeInput.focus();
+            });
+            
+            productTypeInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    const category = document.getElementById('productCategory').value;
+                    const type = productTypeInput.value.trim();
+                    
+                    if (category && type) {
+                        this.addProductType(category, type);
+                        productTypeInput.value = '';
+                    }
+                }
+            });
+        }
+
+        // Size Input Setup
+        const sizeAddBtn = document.getElementById('productSizeAddBtn');
+        const sizeInput = document.getElementById('productSizeInput');
+        if (sizeAddBtn && sizeInput) {
+            sizeAddBtn.addEventListener('click', () => {
+                const size = sizeInput.value.trim();
+                if (size) {
+                    this.addSizeChip(size);
+                    sizeInput.value = '';
+                    sizeInput.focus();
+                    this.generateStockManagement();
+                    this.generatePriceOverrides();
+                }
+            });
+            
+            sizeInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    const size = sizeInput.value.trim();
+                    if (size) {
+                        this.addSizeChip(size);
+                        sizeInput.value = '';
+                        this.generateStockManagement();
+                        this.generatePriceOverrides();
+                    }
+                }
             });
         }
 
@@ -260,10 +422,18 @@ class AdminDashboard {
         const addColorGroupBtn = document.getElementById('addColorGroupBtn');
         const addNoColorGroupBtn = document.getElementById('addNoColorGroupBtn');
         if (addColorGroupBtn) {
-            addColorGroupBtn.addEventListener('click', () => this.addColorGroup());
+            addColorGroupBtn.addEventListener('click', () => {
+                this.addColorGroup();
+                setTimeout(() => this.generateStockManagement(), 100);
+                setTimeout(() => this.generatePriceOverrides(), 100);
+            });
         }
         if (addNoColorGroupBtn) {
-            addNoColorGroupBtn.addEventListener('click', () => this.addColorGroup(true));
+            addNoColorGroupBtn.addEventListener('click', () => {
+                this.addColorGroup(true);
+                setTimeout(() => this.generateStockManagement(), 100);
+                setTimeout(() => this.generatePriceOverrides(), 100);
+            });
         }
 
         // Ad Form
@@ -344,6 +514,7 @@ class AdminDashboard {
         this.loadAds();
         this.loadReviews();
         this.loadOrders();
+        this.loadContacts();
         this.loadSettings();
     }
 
@@ -463,6 +634,55 @@ class AdminDashboard {
         }
     }
 
+    loadContacts() {
+        const tbody = document.getElementById('contactsTableBody');
+        const noContacts = document.getElementById('noContacts');
+
+        if (!this.contacts || this.contacts.length === 0) {
+            if (tbody) tbody.innerHTML = '';
+            if (noContacts) noContacts.style.display = 'block';
+            return;
+        }
+
+        if (noContacts) noContacts.style.display = 'none';
+
+        if (tbody) {
+            tbody.innerHTML = this.contacts.map(contact => {
+                const date = contact.createdAt?.toDate?.() || new Date(contact.submittedAt || Date.now());
+                const formattedDate = date.toLocaleDateString() + ' ' + date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                const statusClass = contact.status === 'new' ? 'status-pending' : 'status-completed';
+                
+                return `
+                <tr>
+                    <td data-label="Date">${formattedDate}</td>
+                    <td data-label="Name">${contact.name || 'N/A'}</td>
+                    <td data-label="Email"><a href="mailto:${contact.email}">${contact.email}</a></td>
+                    <td data-label="Subject">${contact.subject || 'N/A'}</td>
+                    <td data-label="Message" style="max-width: 300px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" title="${contact.message || ''}">${contact.message || ''}</td>
+                    <td data-label="Status"><span class="status-badge ${statusClass}">${contact.status || 'new'}</span></td>
+                    <td data-label="Actions" class="actions-cell">
+                        <a href="mailto:${contact.email}?subject=Re: ${contact.subject || 'Your inquiry'}" class="btn btn-primary" style="font-size: 0.85rem; padding: 0.4rem 0.8rem;">
+                            <i class="fas fa-reply"></i> Reply
+                        </a>
+                    </td>
+                </tr>
+            `}).join('');
+        }
+    }
+
+    async refreshContacts() {
+        if (window.firebaseService) {
+            try {
+                this.contacts = await window.firebaseService.getContactMessages();
+                this.loadContacts();
+                alert('Contact messages refreshed!');
+            } catch (error) {
+                console.error('Failed to refresh contacts:', error);
+                alert('Failed to refresh contacts. Please try again.');
+            }
+        }
+    }
+
     loadSettings() {
         document.getElementById('storeName').value = this.settings.storeName;
         document.getElementById('storeLocation').value = this.settings.storeLocation;
@@ -485,10 +705,9 @@ class AdminDashboard {
                 document.getElementById('productName').value = product.name;
                 document.getElementById('productCategory').value = product.category;
                 this.updateTypeOptions(product.category, product.type || '');
-                document.getElementById('productType').value = product.type || '';
                 document.getElementById('productStock').value = product.stock;
                 document.getElementById('productDescription').value = product.description;
-                document.getElementById('productSizes').value = (product.sizes || []).join(', ');
+                this.populateSizeChips(product.sizes || []);
                 document.getElementById('productFeatured').checked = !!product.featured;
                 document.getElementById('productNew').checked = !!product.new;
 
@@ -507,11 +726,19 @@ class AdminDashboard {
                         : [{ color: 'Default', images: [] }];
                     groups.forEach(group => this.addColorGroup(!group.color || group.color === 'Default', group));
                 }
+
+                // Generate and load stock management
+                setTimeout(() => {
+                    this.generateStockManagement();
+                    this.loadStockValues(product);
+                    this.generatePriceOverrides(product.priceOverrides || {});
+                }, 100);
             }
         } else {
             form.reset();
             document.getElementById('productId').value = '';
             this.updateTypeOptions('', '');
+            this.clearSizeChips();
             if (colorGroups) {
                 colorGroups.innerHTML = '';
                 this.colorGroupCounter = 0;
@@ -522,6 +749,7 @@ class AdminDashboard {
             document.getElementById('saleGhanaPercent').value = '';
             document.getElementById('saleGhanaEnabled').checked = false;
             document.getElementById('productNew').checked = false;
+            this.generatePriceOverrides({});
         }
 
         modal.classList.add('active');
@@ -566,6 +794,7 @@ class AdminDashboard {
             type: normalized.type || '',
             sizes: Array.isArray(normalized.sizes) ? normalized.sizes : [],
             stock: Number(normalized.stock || 0),
+            priceOverrides: normalized.priceOverrides || {},
             description: normalized.description || '',
             featured: !!normalized.featured,
             new: !!normalized.new
@@ -573,18 +802,161 @@ class AdminDashboard {
     }
 
     updateTypeOptions(category, selectedType) {
-        const select = document.getElementById('productType');
-        if (!select) return;
-
-        const options = this.typeOptionsByCategory[category] || [];
-        select.innerHTML = '<option value="">Select Type</option>' +
-            options.map(type => `<option value="${type}">${type}</option>`).join('');
-
-        if (selectedType && options.includes(selectedType)) {
-            select.value = selectedType;
+        const input = document.getElementById('productType');
+        if (!input) return;
+        
+        // Populate the datalist with types for the selected category
+        this.populateTypesList(category);
+        
+        // Set the input value if provided
+        if (selectedType) {
+            input.value = selectedType;
         } else {
-            select.value = '';
+            input.value = '';
         }
+    }
+
+    populateTypesList(category) {
+        const typesList = document.getElementById('typesList');
+        if (!typesList) return;
+        
+        const types = this.productTypesByCategory[category] || [];
+        typesList.innerHTML = types.map(type => `<option value="${type}">`).join('');
+    }
+
+    async addProductType(category, type) {
+        if (!category || !type) return;
+        
+        const trimmedType = type.trim();
+        
+        // Add to in-memory array if not already there
+        if (!this.productTypesByCategory[category]) {
+            this.productTypesByCategory[category] = [];
+        }
+        
+        if (!this.productTypesByCategory[category].includes(trimmedType)) {
+            this.productTypesByCategory[category].push(trimmedType);
+            this.productTypesByCategory[category].sort();
+        }
+        
+        // Save to Firebase
+        if (window.firebaseService) {
+            try {
+                await window.firebaseService.saveProductType(category, trimmedType);
+                this.populateTypesList(category);
+                document.getElementById('productType').value = trimmedType;
+            } catch (error) {
+                console.error('Error saving product type:', error);
+                alert('Failed to save type. Please try again.');
+            }
+        }
+    }
+
+    populateCategorySelect() {
+        const categorySelect = document.getElementById('productCategory');
+        if (!categorySelect) return;
+        
+        const currentValue = categorySelect.value;
+        categorySelect.innerHTML = '<option value="">Select Category</option>' +
+            this.productCategories.map(cat => `<option value="${cat}">${this.capitalize(cat)}</option>`).join('');
+        
+        if (currentValue) {
+            categorySelect.value = currentValue;
+        }
+    }
+
+    async addProductCategory(category) {
+        if (!category) return;
+        
+        const trimmedCategory = category.trim().toLowerCase();
+        
+        // Check if category already exists
+        if (this.productCategories.includes(trimmedCategory)) {
+            alert('This category already exists!');
+            return;
+        }
+        
+        // Add to in-memory array
+        this.productCategories.push(trimmedCategory);
+        this.productCategories.sort();
+        
+        // Initialize empty types for this category
+        if (!this.productTypesByCategory[trimmedCategory]) {
+            this.productTypesByCategory[trimmedCategory] = [];
+        }
+        
+        // Save to Firebase
+        if (window.firebaseService) {
+            try {
+                await window.firebaseService.saveProductCategory(trimmedCategory);
+                this.populateCategorySelect();
+                
+                // Select the new category
+                document.getElementById('productCategory').value = trimmedCategory;
+                this.populateTypesList(trimmedCategory);
+                
+                alert(`Category "${this.capitalize(trimmedCategory)}" added successfully!`);
+            } catch (error) {
+                console.error('Error saving product category:', error);
+                alert('Failed to save category. Please try again.');
+                // Remove from in-memory if Firebase save failed
+                this.productCategories = this.productCategories.filter(c => c !== trimmedCategory);
+            }
+        }
+    }
+
+    capitalize(str) {
+        return str.charAt(0).toUpperCase() + str.slice(1);
+    }
+
+    addSizeChip(size) {
+        if (!size) return;
+        
+        const sizesList = document.getElementById('productSizesList');
+        if (!sizesList) return;
+        
+        // Check if size already exists
+        const existingSizes = Array.from(sizesList.querySelectorAll('.size-chip')).map(chip => chip.dataset.size);
+        if (existingSizes.includes(size)) {
+            return; // Size already added
+        }
+        
+        const chip = document.createElement('div');
+        chip.className = 'size-chip';
+        chip.dataset.size = size;
+        
+        const closeBtn = document.createElement('button');
+        closeBtn.type = 'button';
+        closeBtn.className = 'size-chip-close';
+        closeBtn.innerHTML = '×';
+        closeBtn.addEventListener('click', () => {
+            chip.remove();
+            this.generateStockManagement();
+            this.generatePriceOverrides();
+        });
+        
+        chip.innerHTML = size;
+        chip.appendChild(closeBtn);
+        sizesList.appendChild(chip);
+    }
+
+    clearSizeChips() {
+        const sizesList = document.getElementById('productSizesList');
+        if (sizesList) {
+            sizesList.innerHTML = '';
+        }
+    }
+
+    getSizeChips() {
+        const sizesList = document.getElementById('productSizesList');
+        if (!sizesList) return [];
+        
+        return Array.from(sizesList.querySelectorAll('.size-chip')).map(chip => chip.dataset.size);
+    }
+
+    populateSizeChips(sizes) {
+        this.clearSizeChips();
+        (sizes || []).forEach(size => this.addSizeChip(size));
     }
 
     buildColorGroupsFromLegacy(product) {
@@ -612,6 +984,153 @@ class AdminDashboard {
             .filter(color => color && color !== 'Default');
         if (colors.length > 0) return colors;
         return Array.isArray(fallbackColors) ? fallbackColors : [];
+    }
+
+    generateStockManagement() {
+        const sizes = this.getSizeChips();
+        const colorGroups = this.serializeColorGroups();
+        const colors = this.getColorsFromGroups(colorGroups, []);
+        const stockContainer = document.getElementById('stockManagement');
+        
+        if (!stockContainer) return;
+
+        if (sizes.length === 0 || colors.length === 0) {
+            stockContainer.innerHTML = '<div class="stock-empty">Please add sizes and colors to manage stock</div>';
+            return;
+        }
+
+        let stockHTML = '';
+        colors.forEach(color => {
+            sizes.forEach(size => {
+                const stockKey = `stock_${color}_${size}`;
+                stockHTML += `
+                    <div class="stock-item">
+                        <label class="stock-item-label">${color} - ${size}</label>
+                        <input type="number" 
+                               class="stock-input" 
+                               data-color="${color}" 
+                               data-size="${size}" 
+                               min="0" 
+                               placeholder="0">
+                    </div>
+                `;
+            });
+        });
+
+        stockContainer.innerHTML = stockHTML;
+    }
+
+    loadStockValues(product) {
+        if (!product || !product.stock) return;
+
+        const stockInputs = document.querySelectorAll('.stock-input');
+        stockInputs.forEach(input => {
+            const color = input.dataset.color;
+            const size = input.dataset.size;
+
+            if (product.stock[color] && product.stock[color][size] !== undefined) {
+                input.value = product.stock[color][size];
+            } else if (product.stock[size] !== undefined) {
+                input.value = product.stock[size];
+            } else if (typeof product.stock === 'number') {
+                input.value = product.stock;
+            }
+        });
+    }
+
+    collectStockData() {
+        const stockInputs = document.querySelectorAll('.stock-input');
+        const stockData = {};
+
+        stockInputs.forEach(input => {
+            const color = input.dataset.color;
+            const size = input.dataset.size;
+            const quantity = parseInt(input.value) || 0;
+
+            if (!stockData[color]) {
+                stockData[color] = {};
+            }
+            stockData[color][size] = quantity;
+        });
+
+        return stockData;
+    }
+
+    buildPriceOverrideKey(color, size) {
+        const safeColor = color || 'Default';
+        const safeSize = size || '';
+        return `${safeColor}__${safeSize}`;
+    }
+
+    generatePriceOverrides(overrides = null) {
+        const sizes = this.getSizeChips();
+        const colorGroups = this.serializeColorGroups();
+        const colors = this.getColorsFromGroups(colorGroups, []);
+        const container = document.getElementById('priceOverrides');
+
+        if (!container) return;
+
+        if (sizes.length === 0 || colors.length === 0) {
+            container.innerHTML = '<div class="stock-empty">Add sizes and colors to set overrides.</div>';
+            return;
+        }
+
+        const existingOverrides = overrides || this.collectPriceOverrides();
+        let html = '';
+
+        colors.forEach(color => {
+            sizes.forEach(size => {
+                const key = this.buildPriceOverrideKey(color, size);
+                const entry = existingOverrides[key] || {};
+                const lbValue = Number.isFinite(Number(entry.Lebanon)) ? Number(entry.Lebanon) : '';
+                const ghValue = Number.isFinite(Number(entry.Ghana)) ? Number(entry.Ghana) : '';
+
+                html += `
+                    <div class="price-override-item" data-color="${color}" data-size="${size}">
+                        <div class="price-override-label">${color} - ${size}</div>
+                        <div class="price-override-inputs">
+                            <div class="price-override-field">
+                                <label>LB (USD)</label>
+                                <input type="number" step="0.01" min="0" data-store="Lebanon" value="${lbValue}">
+                            </div>
+                            <div class="price-override-field">
+                                <label>GH (GHS)</label>
+                                <input type="number" step="0.01" min="0" data-store="Ghana" value="${ghValue}">
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+        });
+
+        container.innerHTML = html;
+    }
+
+    collectPriceOverrides() {
+        const container = document.getElementById('priceOverrides');
+        if (!container) return {};
+
+        const overrides = {};
+
+        container.querySelectorAll('.price-override-item').forEach(item => {
+            const color = item.dataset.color || 'Default';
+            const size = item.dataset.size || '';
+            const key = this.buildPriceOverrideKey(color, size);
+
+            const lbInput = item.querySelector('input[data-store="Lebanon"]');
+            const ghInput = item.querySelector('input[data-store="Ghana"]');
+
+            const lbValue = lbInput && lbInput.value !== '' ? Number(lbInput.value) : null;
+            const ghValue = ghInput && ghInput.value !== '' ? Number(ghInput.value) : null;
+
+            if (lbValue !== null || ghValue !== null) {
+                overrides[key] = {};
+                if (lbValue !== null) overrides[key].Lebanon = lbValue;
+                if (ghValue !== null) overrides[key].Ghana = ghValue;
+            }
+        });
+
+        return overrides;
     }
 
     getPrimaryImage(groups) {
@@ -662,7 +1181,7 @@ class AdminDashboard {
 
         const groupId = `color-group-${this.colorGroupCounter++}`;
         const group = document.createElement('div');
-        group.className = 'color-group';
+        group.className = 'color-group collapsed';
         group.dataset.groupId = groupId;
 
         const defaultColor = isNoColor ? 'Default' : '';
@@ -671,12 +1190,13 @@ class AdminDashboard {
         group.innerHTML = `
             <div class="color-group-header">
                 <div class="group-row group-row-main">
-                    <input type="text" class="color-name" placeholder="Color name" value="${colorValue}">
+                    <input type="text" class="color-name" placeholder="Color name (e.g., Navy Blue)" value="${colorValue}">
                     <div class="group-meta">
                         <span class="group-count">0 images</span>
-                        <button type="button" class="btn btn-secondary btn-small toggle-group">Collapse</button>
+                        <button type="button" class="btn btn-secondary btn-small toggle-group">Expand</button>
                     </div>
                 </div>
+                <div class="images-preview"></div>
                 <div class="group-row group-row-actions">
                     <div class="group-actions">
                         <button type="button" class="btn btn-secondary btn-small select-card">Card: All</button>
@@ -702,6 +1222,16 @@ class AdminDashboard {
             colorInput.setAttribute('readonly', 'readonly');
         }
 
+        colorInput.addEventListener('input', () => {
+            this.generateStockManagement();
+            this.generatePriceOverrides();
+        });
+
+        // Prevent input clicks from toggling
+        colorInput.addEventListener('click', (e) => {
+            e.stopPropagation();
+        });
+
         const list = group.querySelector('.color-image-list');
         const addUrlBtn = group.querySelector('.add-image-url');
         const urlInput = group.querySelector('.color-image-url');
@@ -710,8 +1240,19 @@ class AdminDashboard {
         const toggleBtn = group.querySelector('.toggle-group');
         const selectCardBtn = group.querySelector('.select-card');
         const selectGalleryBtn = group.querySelector('.select-gallery');
+        const header = group.querySelector('.color-group-header');
 
-        addUrlBtn.addEventListener('click', () => {
+        // Make header clickable to toggle (except buttons and inputs)
+        header.addEventListener('click', (e) => {
+            if (e.target.tagName === 'INPUT' || e.target.tagName === 'BUTTON' || e.target.closest('button') || e.target.closest('label')) {
+                return;
+            }
+            group.classList.toggle('collapsed');
+            toggleBtn.textContent = group.classList.contains('collapsed') ? 'Expand' : 'Collapse';
+        });
+
+        addUrlBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
             const url = urlInput.value.trim();
             if (!url) return;
             this.addImageToGroup(list, {
@@ -722,36 +1263,54 @@ class AdminDashboard {
             });
             urlInput.value = '';
             this.updateGroupCount(group);
+            this.updateImagePreview(group);
         });
 
         fileInput.addEventListener('change', (e) => {
             const files = Array.from(e.target.files || []);
+            let processedCount = 0;
+
             files.forEach(file => {
                 const reader = new FileReader();
                 reader.onload = (event) => {
+                    const url = event.target.result;
                     this.addImageToGroup(list, {
-                        url: event.target.result,
+                        url,
                         showInCard: true,
                         showInGallery: true,
                         isPrimary: list.children.length === 0
                     });
                     this.updateGroupCount(group);
+                    this.updateImagePreview(group);
+                    processedCount++;
+                };
+                reader.onerror = () => {
+                    console.error('Error reading file:', file.name);
+                    processedCount++;
                 };
                 reader.readAsDataURL(file);
             });
+
             fileInput.value = '';
         });
 
-        removeBtn.addEventListener('click', () => {
-            group.remove();
+        removeBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (confirm('Remove this color group?')) {
+                group.remove();
+                setTimeout(() => this.generateStockManagement(), 100);
+                setTimeout(() => this.generatePriceOverrides(), 100);
+            }
         });
 
-        toggleBtn.addEventListener('click', () => {
+        toggleBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
             group.classList.toggle('collapsed');
             toggleBtn.textContent = group.classList.contains('collapsed') ? 'Expand' : 'Collapse';
         });
 
-        selectCardBtn.addEventListener('click', () => {
+        selectCardBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
             const checkboxes = group.querySelectorAll('.flag-card');
             const allChecked = Array.from(checkboxes).every(cb => cb.checked);
             checkboxes.forEach(cb => {
@@ -759,7 +1318,8 @@ class AdminDashboard {
             });
         });
 
-        selectGalleryBtn.addEventListener('click', () => {
+        selectGalleryBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
             const checkboxes = group.querySelectorAll('.flag-gallery');
             const allChecked = Array.from(checkboxes).every(cb => cb.checked);
             checkboxes.forEach(cb => {
@@ -775,6 +1335,7 @@ class AdminDashboard {
             groupData.images.forEach(img => this.addImageToGroup(list, img));
         }
         this.updateGroupCount(group);
+        this.updateImagePreview(group);
     }
 
     addImageToGroup(list, image) {
@@ -799,6 +1360,7 @@ class AdminDashboard {
             const group = list.closest('.color-group');
             item.remove();
             this.updateGroupCount(group);
+            this.updateImagePreview(group);
         });
 
         item.querySelectorAll('.flag-card, .flag-gallery, .flag-primary').forEach(input => {
@@ -873,6 +1435,30 @@ class AdminDashboard {
         }
     }
 
+    updateImagePreview(group) {
+        if (!group) return;
+        const previewContainer = group.querySelector('.images-preview');
+        if (!previewContainer) return;
+
+        const images = Array.from(group.querySelectorAll('.color-image-item img'));
+        const maxPreview = 4;
+
+        previewContainer.innerHTML = '';
+
+        images.slice(0, maxPreview).forEach(img => {
+            const preview = document.createElement('img');
+            preview.src = img.src;
+            previewContainer.appendChild(preview);
+        });
+
+        if (images.length > maxPreview) {
+            const more = document.createElement('div');
+            more.className = 'images-preview-more';
+            more.textContent = `+${images.length - maxPreview}`;
+            previewContainer.appendChild(more);
+        }
+    }
+
     serializeColorGroups() {
         const groups = [];
         document.querySelectorAll('.color-group').forEach(groupEl => {
@@ -935,20 +1521,24 @@ class AdminDashboard {
         const colorGroups = this.serializeColorGroups();
         const colors = this.getColorsFromGroups(colorGroups, []);
         const primaryImage = this.getPrimaryImage(colorGroups);
+        const stockData = this.collectStockData();
+        const priceOverrides = this.collectPriceOverrides();
+        
         const product = {
             id: id ? parseInt(id) : Math.max(...this.products.map(p => p.id), 0) + 1,
             name: document.getElementById('productName').value,
             category: document.getElementById('productCategory').value,
             type: document.getElementById('productType').value,
-            stock: parseInt(document.getElementById('productStock').value),
+            stock: stockData,
             description: document.getElementById('productDescription').value,
-            sizes: document.getElementById('productSizes').value.split(',').map(s => s.trim()).filter(Boolean),
+            sizes: this.getSizeChips(),
             colors,
             colorImages: colorGroups,
             image: primaryImage,
             featured: document.getElementById('productFeatured').checked,
             new: document.getElementById('productNew').checked,
             rating: 4.5,
+            priceOverrides,
             stores: [
                 {
                     name: 'Lebanon',
@@ -972,6 +1562,22 @@ class AdminDashboard {
         }
 
         const normalized = this.normalizeProduct(product);
+
+        // Save the product type to Firebase and update in-memory types
+        if (product.type && product.category && window.firebaseService) {
+            // Add to in-memory types if not already there
+            if (!this.productTypesByCategory[product.category]) {
+                this.productTypesByCategory[product.category] = [];
+            }
+            if (!this.productTypesByCategory[product.category].includes(product.type)) {
+                this.productTypesByCategory[product.category].push(product.type);
+                this.productTypesByCategory[product.category].sort();
+            }
+            
+            window.firebaseService.saveProductType(product.category, product.type).catch(error => {
+                console.error('Failed to save product type:', error);
+            });
+        }
 
         if (id) {
             const index = this.products.findIndex(p => p.id === parseInt(id));
@@ -1067,8 +1673,13 @@ class AdminDashboard {
             this.reviews.push(review);
         }
 
-        // Save to localStorage
-        localStorage.setItem('kashkhaReviews', JSON.stringify(this.reviews));
+        if (window.firebaseService) {
+            window.firebaseService.saveReviews(this.reviews).catch(error => {
+                console.error('Failed to save reviews:', error);
+            });
+        } else {
+            localStorage.setItem('kashkhaReviews', JSON.stringify(this.reviews));
+        }
         this.loadReviews();
         document.getElementById('reviewModal').classList.remove('active');
         alert('Review saved successfully!');
@@ -1078,16 +1689,30 @@ class AdminDashboard {
         if (confirm('Are you sure you want to delete this review?')) {
             if (this.reviews) {
                 this.reviews = this.reviews.filter(r => r.id !== reviewId);
-                localStorage.setItem('kashkhaReviews', JSON.stringify(this.reviews));
+                if (window.firebaseService) {
+                    window.firebaseService.deleteReview(reviewId).catch(error => {
+                        console.error('Failed to delete review:', error);
+                    });
+                } else {
+                    localStorage.setItem('kashkhaReviews', JSON.stringify(this.reviews));
+                }
                 this.loadReviews();
             }
         }
     }
 
-    loadReviews() {
-        // Load from localStorage
-        const stored = localStorage.getItem('kashkhaReviews');
-        this.reviews = stored ? JSON.parse(stored) : [];
+    async loadReviews() {
+        if (window.firebaseService) {
+            try {
+                this.reviews = await window.firebaseService.getReviews();
+            } catch (error) {
+                console.error('Failed to load reviews:', error);
+                this.reviews = [];
+            }
+        } else {
+            const stored = localStorage.getItem('kashkhaReviews');
+            this.reviews = stored ? JSON.parse(stored) : [];
+        }
 
         const tbody = document.getElementById('reviewsTableBody');
         const noReviews = document.getElementById('noReviews');
@@ -1140,6 +1765,11 @@ class AdminDashboard {
     deleteProduct(id) {
         if (confirm('Are you sure you want to delete this product?')) {
             this.products = this.products.filter(p => p.id !== id);
+            if (window.firebaseService) {
+                window.firebaseService.deleteProduct(id).catch(error => {
+                    console.error('Failed to delete product:', error);
+                });
+            }
             this.saveToLocalStorage();
             this.loadProducts();
             alert('Product deleted successfully!');
@@ -1149,6 +1779,11 @@ class AdminDashboard {
     deleteAd(id) {
         if (confirm('Are you sure you want to delete this ad?')) {
             this.ads = this.ads.filter(a => a.id !== id);
+            if (window.firebaseService) {
+                window.firebaseService.deleteAd(id).catch(error => {
+                    console.error('Failed to delete ad:', error);
+                });
+            }
             this.saveToLocalStorage();
             this.loadAds();
             alert('Ad deleted successfully!');

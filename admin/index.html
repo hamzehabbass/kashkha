@@ -36,6 +36,9 @@
                 <li><a href="#" data-page="orders" class="nav-link">
                     <i class="fas fa-shopping-cart"></i> Orders
                 </a></li>
+                <li><a href="#" data-page="contacts" class="nav-link">
+                    <i class="fas fa-envelope"></i> Contact Messages
+                </a></li>
                 <li><a href="#" data-page="settings" class="nav-link">
                     <i class="fas fa-cog"></i> Settings
                 </a></li>
@@ -55,11 +58,16 @@
         <div class="admin-topbar">
             <h2 id="pageTitle">Dashboard</h2>
             <div class="topbar-right">
-                <span class="admin-user">Admin</span>
+                <span class="admin-user" id="authUserLabel">Guest</span>
+                <button class="btn btn-secondary auth-button" id="authButton" type="button">Sign in</button>
                 <button class="menu-toggle-admin">
                     <i class="fas fa-bars"></i>
                 </button>
             </div>
+        </div>
+
+        <div class="admin-auth-banner" id="adminAuthBanner" style="display:none;">
+            Sign in with an admin account to edit. Viewing in read-only mode.
         </div>
 
         <!-- Dashboard Content -->
@@ -328,6 +336,41 @@
                 </div>
             </div>
 
+            <!-- Contact Messages Page -->
+            <div id="contacts" class="page">
+                <div class="page-actions">
+                    <h3>Contact Messages</h3>
+                    <button class="btn btn-secondary" onclick="adminManager.refreshContacts()">
+                        <i class="fas fa-sync-alt"></i> Refresh
+                    </button>
+                </div>
+
+                <div id="contactsList" class="table-wrapper">
+                    <div class="table-container">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Subject</th>
+                                    <th>Message</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="contactsTableBody">
+                                <!-- Contact messages will be inserted here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div id="noContacts" class="no-data">
+                    <p>No contact messages yet</p>
+                </div>
+            </div>
+
             <!-- Settings Page -->
             <div id="settings" class="page">
                 <div class="settings-container">
@@ -397,29 +440,52 @@
                         </div>
                         <div class="form-group">
                             <label for="productCategory">Category *</label>
-                            <select id="productCategory" required>
-                                <option value="">Select Category</option>
-                                <option value="hijabs">Hijabs</option>
-                                <option value="abayas">Abayas</option>
-                                <option value="accessories">Accessories</option>
-                            </select>
+                            <div class="category-input-container">
+                                <div class="category-input-wrapper">
+                                    <select id="productCategory" required>
+                                        <option value="">Select Category</option>
+                                    </select>
+                                    <button type="button" id="addNewCategoryBtn" class="add-category-btn" title="Add new category">+</button>
+                                </div>
+                                <p class="form-helper-text">Select existing category or add a new one</p>
+                            </div>
                         </div>
                         <div class="form-group">
                             <label for="productType">Type (optional)</label>
-                            <select id="productType">
-                                <option value="">Select Type</option>
-                            </select>
+                            <div class="type-input-container">
+                                <div class="type-input-wrapper">
+                                    <input type="text" id="productType" class="type-input" placeholder="Select or enter custom type" list="typesList" autocomplete="off">
+                                    <datalist id="typesList">
+                                        <!-- Options will be populated dynamically -->
+                                    </datalist>
+                                    <button type="button" id="addNewTypeBtn" class="add-type-btn" title="Add new type for this category">+</button>
+                                </div>
+                                <p class="form-helper-text">Available types for selected category will appear in suggestions</p>
+                            </div>
                         </div>
                     </div>
 
                     <div class="form-row">
                         <div class="form-group">
-                            <label for="productStock">Stock *</label>
-                            <input type="number" id="productStock" required>
+                            <label for="productSizeInput">Available Sizes</label>
+                            <div class="size-input-container">
+                                <div class="size-input-wrapper">
+                                    <input type="text" id="productSizeInput" class="size-input" placeholder="Enter size (e.g., S, M, L, One Size)">
+                                    <button type="button" id="productSizeAddBtn" class="size-add-btn">Add Size</button>
+                                </div>
+                                <div id="productSizesList" class="sizes-list">
+                                    <!-- Sizes will be added as chips here -->
+                                </div>
+                                <input type="hidden" id="productSizes">
+                            </div>
                         </div>
-                        <div class="form-group">
-                            <label for="productSizes">Available Sizes (one per line)</label>
-                            <textarea id="productSizes" rows="3" placeholder="One Size&#10;S&#10;M&#10;L"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Stock Management</label>
+                        <p class="form-helper-text">Stock will be auto-generated after adding colors and sizes. You can then set stock for each combination.</p>
+                        <div id="stockManagement" class="stock-management-grid">
+                            <!-- Stock inputs will be generated dynamically -->
                         </div>
                     </div>
 
@@ -478,6 +544,18 @@
                                     Sale Active
                                 </label>
                             </div>
+                        </div>
+                    </div>
+
+                    <div class="pricing-overrides">
+                        <div class="section-header-row">
+                            <div>
+                                <h4>Color + Size Overrides</h4>
+                                <p class="form-helper-text">Leave blank to use the base store price.</p>
+                            </div>
+                        </div>
+                        <div id="priceOverrides" class="price-overrides-grid">
+                            <div class="stock-empty">Add sizes and colors to set overrides.</div>
                         </div>
                     </div>
                 </div>
@@ -637,6 +715,40 @@
         </div>
     </div>
 
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-storage-compat.js"></script>
+    <script src="../js/firebase-config.js"></script>
+    <script src="../js/firebase-service.js"></script>
+    <script src="../js/auth.js"></script>
     <script src="../js/admin.js"></script>
+
+    <div class="modal" id="authModal">
+        <div class="modal-content auth-modal">
+            <button class="close-btn" id="authCloseBtn">&times;</button>
+            <h2 id="authModalTitle">Sign in</h2>
+            <form id="authForm">
+                <div class="form-group" id="authNameGroup" style="display:none;">
+                    <label for="authName">Name</label>
+                    <input type="text" id="authName" placeholder="Your name">
+                </div>
+                <div class="form-group">
+                    <label for="authEmail">Email</label>
+                    <input type="email" id="authEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="authPassword">Password</label>
+                    <input type="password" id="authPassword" required>
+                </div>
+                <button class="btn btn-primary btn-block" type="submit" id="authSubmit">Sign in</button>
+            </form>
+            <p class="auth-switch">
+                <span id="authSwitchText">No account?</span>
+                <button type="button" class="link-button" id="authToggle">Create one</button>
+            </p>
+            <button class="btn btn-secondary btn-block" type="button" id="authLogout" style="display:none;">Sign out</button>
+        </div>
+    </div>
 </body>
 </html>
